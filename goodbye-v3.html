@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Goodbye Class 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1a0a2e;--cream:#fdf6ec;--gold:#e8b96f;--rose:#e87070;
+  --teal:#5ec4b6;--lavender:#b08ee0;--sky:#7ec8e3;--green:#86efac;
+}
+html{font-size:16px;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--ink);color:var(--cream);
+  min-height:100vh;overflow-x:hidden;overflow-y:auto;
+}
+
+/* STARS */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;width:100%;height:100%;}
+
+/* PARTICLES */
+.floater{position:fixed;font-size:1.5rem;pointer-events:none;animation:floatUp var(--dur,6s) ease-in forwards;z-index:1;}
+@keyframes floatUp{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(-110vh) rotate(360deg) scale(.3)}}
+.confetti-bit{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;animation:confettiFall var(--cd,4s) ease-in forwards;z-index:200;}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.fw-dot{position:fixed;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:300;animation:fwBurst var(--ft,.8s) ease-out forwards;}
+@keyframes fwBurst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--fx,0),var(--fy,0)) scale(0);opacity:0}}
+.sparkle{position:absolute;pointer-events:none;font-size:1.2rem;animation:sparkleOut 1s ease forwards;z-index:999;}
+@keyframes sparkleOut{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--sx,20px),var(--sy,-40px)) scale(0)}}
+
+/* RAIN EMOJI */
+.rain-emoji{position:fixed;pointer-events:none;font-size:1.4rem;animation:rainDrop var(--rd,3s) linear forwards;z-index:2;}
+@keyframes rainDrop{0%{top:-5%;opacity:1}100%{top:105%;opacity:.4}}
+
+/* LAYOUT */
+#page{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 14px 50px;}
+#wrapper{
+  width:min(640px,100%);
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:22px;
+  backdrop-filter:blur(18px);
+  padding:26px 20px 28px;
+  box-shadow:0 0 60px rgba(176,142,224,.15),0 20px 60px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;
+}
+
+/* SLIDES */
+.slide{display:none;flex-direction:column;align-items:center;gap:13px;width:100%;}
+.slide.active{display:flex;animation:slideIn .6s cubic-bezier(.22,1,.36,1) forwards;}
+.slide.exit{animation:slideOut .35s ease-in forwards;}
+@keyframes slideIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes slideOut{from{opacity:1}to{opacity:0;transform:translateY(-18px)}}
+
+/* TAG */
+.tag{
+  font-family:'DM Sans',sans-serif;
+  font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);background:rgba(232,185,111,.12);
+  border:1px solid rgba(232,185,111,.3);padding:4px 14px;border-radius:999px;
+}
+
+/* HEADINGS */
+h1{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,7vw,2.9rem);line-height:1.2;color:var(--cream);}
+h1 em{font-style:italic;color:var(--gold);}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.15rem,4vw,1.75rem);color:var(--lavender);}
+
+/* BODY TEXT */
+.body-text{font-size:clamp(.88rem,3.5vw,1rem);line-height:1.85;color:rgba(253,246,236,.82);max-width:500px;}
+.body-text strong{color:var(--gold);font-weight:700;}
+
+/* LETTER BOX — NO CURSIVE */
+.letter-box{
+  background:rgba(232,185,111,.07);border:1px solid rgba(232,185,111,.2);
+  border-radius:16px;padding:18px 16px;width:100%;text-align:left;
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(.9rem,3.5vw,1rem);line-height:1.9;
+  color:rgba(253,246,236,.88);word-break:break-word;
+}
+.letter-box strong{color:var(--gold);}
+.letter-box em{color:var(--teal);font-style:normal;font-weight:600;}
+
+/* QUOTE */
+.quote{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(.9rem,3vw,1.1rem);color:var(--teal);
+  border-left:3px solid var(--teal);padding-left:14px;
+  text-align:left;max-width:480px;line-height:1.7;
+}
+
+/* MEMORY GRID */
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;width:100%;}
+.mem-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:11px 8px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.8rem;line-height:1.5;color:rgba(253,246,236,.85);
+  text-align:center;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) backwards;
+}
+.mem-card:nth-child(1){animation-delay:.04s}.mem-card:nth-child(2){animation-delay:.09s}
+.mem-card:nth-child(3){animation-delay:.14s}.mem-card:nth-child(4){animation-delay:.19s}
+.mem-card:nth-child(5){animation-delay:.24s}.mem-card:nth-child(6){animation-delay:.29s}
+.mem-card:nth-child(7){animation-delay:.34s}.mem-card:nth-child(8){animation-delay:.39s}
+.mem-card:nth-child(9){animation-delay:.44s}.mem-card:nth-child(10){animation-delay:.49s}
+.mem-card .mem-icon{font-size:1.4rem;display:block;margin-bottom:4px;}
+@keyframes popIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+
+/* HEARTS */
+.big-heart{font-size:clamp(2.5rem,10vw,5rem);display:inline-block;animation:heartbeat 1.2s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(232,112,112,.8));}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.25)}28%{transform:scale(1)}42%{transform:scale(1.18)}70%{transform:scale(1)}}
+
+/* NAME PILLS — NO CURSIVE */
+.name-list{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+.name-pill{
+  padding:5px 13px;border-radius:999px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.88rem;font-weight:700;
+  animation:pillarise .6s cubic-bezier(.34,1.56,.64,1) backwards;
+}
+.name-pill:nth-child(odd){background:rgba(94,196,182,.18);border:1px solid var(--teal);color:var(--teal);}
+.name-pill:nth-child(even){background:rgba(176,142,224,.18);border:1px solid var(--lavender);color:var(--lavender);}
+@keyframes pillarise{from{opacity:0;transform:translateY(12px) scale(.8)}to{opacity:1;transform:none}}
+
+/* SURPRISE TEXT */
+.surprise-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.3rem,6vw,2.5rem);
+  background:linear-gradient(135deg,var(--gold),var(--rose),var(--lavender),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:rainbow-shift 3s linear infinite,zoomIn .6s ease backwards;
+  background-size:300%;line-height:1.3;
+}
+@keyframes rainbow-shift{0%{background-position:0%}100%{background-position:300%}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.4) rotate(-5deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+
+/* WAVE ROW */
+.wave-row{display:flex;gap:8px;justify-content:center;font-size:1.5rem;flex-wrap:wrap;}
+.wave-row span{display:inline-block;animation:waveMe 1.5s ease-in-out infinite;}
+.wave-row span:nth-child(1){animation-delay:0s}.wave-row span:nth-child(2){animation-delay:.15s}
+.wave-row span:nth-child(3){animation-delay:.3s}.wave-row span:nth-child(4){animation-delay:.45s}
+.wave-row span:nth-child(5){animation-delay:.6s}
+@keyframes waveMe{0%,100%{transform:rotate(0)}25%{transform:rotate(-20deg)}75%{transform:rotate(20deg)}}
+
+/* POLAROIDS */
+.polaroid-wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.polaroid{
+  width:96px;background:#fff;padding:7px 7px 22px;border-radius:4px;
+  box-shadow:4px 6px 18px rgba(0,0,0,.4);
+  font-family:'DM Sans',sans-serif;
+  font-size:.72rem;font-weight:600;color:#333;text-align:center;
+  animation:polaroidDrop .7s cubic-bezier(.34,1.3,.64,1) backwards;cursor:pointer;transition:transform .2s;
+}
+.polaroid:active{transform:scale(1.1) rotate(-2deg) !important;}
+.polaroid .photo{width:100%;aspect-ratio:1;border-radius:2px;margin-bottom:5px;font-size:1.9rem;display:flex;align-items:center;justify-content:center;}
+.polaroid:nth-child(1){animation-delay:.05s;transform:rotate(-4deg);background:#fffde7}
+.polaroid:nth-child(2){animation-delay:.12s;transform:rotate(3deg)}
+.polaroid:nth-child(3){animation-delay:.19s;transform:rotate(-2deg);background:#fce4ec}
+.polaroid:nth-child(4){animation-delay:.26s;transform:rotate(5deg);background:#e8f5e9}
+@keyframes polaroidDrop{from{opacity:0;transform:translateY(-50px) rotate(15deg)}to{opacity:1}}
+
+/* COUNTDOWN */
+#countNum{font-family:'Playfair Display',serif;font-size:clamp(4rem,18vw,8rem);color:var(--gold);text-shadow:0 0 40px rgba(232,185,111,.6);line-height:1;}
+@keyframes countPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+#countMsg{font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.1rem;opacity:0;transition:opacity .5s;color:var(--teal);}
+
+/* FINAL */
+.final-emojis{font-size:clamp(1.5rem,5vw,1.9rem);animation:heartbeat 1.2s infinite;line-height:1.6;letter-spacing:4px;}
+
+/* SPIN WHEEL */
+#wheelCanvas{border-radius:50%;box-shadow:0 0 30px rgba(232,185,111,.4);max-width:260px;width:100%;}
+#spinBtn{
+  padding:12px 32px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.95rem;
+  color:var(--ink);background:linear-gradient(135deg,var(--gold),#f0c080);
+  border:none;border-radius:999px;cursor:pointer;box-shadow:0 4px 18px rgba(232,185,111,.4);
+}
+#spinResult{font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--gold);min-height:36px;transition:opacity .4s;}
+
+/* TRUTH BOMB */
+.truth-card{
+  background:rgba(232,112,112,.1);border:1px solid rgba(232,112,112,.3);
+  border-radius:14px;padding:16px;font-family:'DM Sans',sans-serif;
+  font-size:clamp(.88rem,3.5vw,1rem);line-height:1.7;color:var(--cream);
+  width:100%;text-align:center;animation:popIn .5s ease backwards;
+}
+.truth-card strong{color:var(--rose);}
+#truthBtn{
+  padding:11px 28px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;
+  color:var(--ink);background:linear-gradient(135deg,var(--rose),#f08080);
+  border:none;border-radius:999px;cursor:pointer;box-shadow:0 4px 16px rgba(232,112,112,.3);
+}
+
+/* TYPEWRITER */
+.tw-wrap{font-family:'DM Sans',sans-serif;font-weight:600;font-size:clamp(.95rem,3.5vw,1.1rem);color:var(--cream);min-height:2.4em;text-align:center;}
+#twCursor{display:inline-block;width:2px;height:1.1em;background:var(--gold);vertical-align:middle;animation:blink .7s step-end infinite;margin-left:2px;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* PUZZLE */
+.puzzle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:320px;}
+.puzzle-piece{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);
+  border-radius:10px;padding:14px 6px;font-size:.8rem;font-family:'DM Sans',sans-serif;
+  color:rgba(253,246,236,.5);text-align:center;cursor:pointer;
+  transition:all .3s;user-select:none;
+}
+.puzzle-piece.revealed{background:rgba(94,196,182,.15);border-color:var(--teal);color:var(--cream);animation:popIn .4s ease;}
+.puzzle-piece .picon{font-size:1.4rem;display:block;margin-bottom:4px;}
+
+/* PROGRESS */
+#progressWrap{width:100%;background:rgba(255,255,255,.08);border-radius:999px;height:6px;overflow:hidden;}
+#progressBar{height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));border-radius:999px;transition:width .5s ease;width:0%;}
+
+/* DOTS */
+#dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .3s,transform .3s;flex-shrink:0;}
+.dot.done{background:var(--gold);transform:scale(1.2);}
+
+/* NEXT BTN */
+#nextBtn{
+  padding:15px 0;font-family:'DM Sans',sans-serif;
+  font-size:1.05rem;font-weight:700;letter-spacing:.06em;
+  color:var(--ink);background:linear-gradient(135deg,var(--gold),#f0c080);
+  border:none;border-radius:999px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(232,185,111,.4);
+  transition:transform .2s,box-shadow .2s;width:100%;
+}
+#nextBtn:active{transform:scale(.96);}
+#nextBtn.pulse{animation:btnPulse .45s ease;}
+@keyframes btnPulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* SLIDE COUNTER */
+#slideCounter{font-family:'DM Sans',sans-serif;font-size:.75rem;opacity:.4;letter-spacing:.08em;}
+
+/* GLOW */
+#finalGlow{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(232,185,111,.22) 0%,transparent 70%);pointer-events:none;opacity:0;transition:opacity 1.5s;z-index:5;}
+#finalGlow.on{opacity:1;}
+
+/* ROAST CARD */
+.roast-box{
+  background:rgba(176,142,224,.1);border:1px solid rgba(176,142,224,.3);
+  border-radius:14px;padding:16px;font-family:'DM Sans',sans-serif;
+  font-size:clamp(.88rem,3.5vw,1rem);line-height:1.7;color:var(--cream);
+  width:100%;text-align:center;
+}
+.roast-box strong{color:var(--lavender);}
+
+/* BINGO */
+.bingo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:100%;max-width:300px;}
+.bingo-cell{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:8px;padding:9px 4px;font-size:.72rem;font-family:'DM Sans',sans-serif;
+  color:rgba(253,246,236,.75);text-align:center;cursor:pointer;transition:all .25s;
+  user-select:none;line-height:1.3;
+}
+.bingo-cell.marked{background:rgba(94,196,182,.25);border-color:var(--teal);color:var(--cream);transform:scale(1.05);}
+#bingoMsg{font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--gold);min-height:28px;}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0;width:100%;max-width:480px;position:relative;}
+.timeline::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),var(--teal),var(--lavender));border-radius:2px;}
+.tl-item{display:flex;gap:14px;align-items:flex-start;padding:0 0 18px 0;animation:slideInLeft .5s cubic-bezier(.34,1.2,.64,1) backwards;}
+.tl-dot{width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);flex-shrink:0;margin-top:2px;box-shadow:0 0 10px rgba(232,185,111,.6);z-index:1;transition:transform .3s;}
+.tl-item:nth-child(2) .tl-dot{background:var(--teal);}
+.tl-item:nth-child(3) .tl-dot{background:var(--lavender);}
+.tl-item:nth-child(4) .tl-dot{background:var(--rose);}
+.tl-item:nth-child(5) .tl-dot{background:var(--sky);}
+.tl-item:nth-child(6) .tl-dot{background:var(--green);}
+.tl-dot:hover{transform:scale(1.4);}
+.tl-content{font-family:'DM Sans',sans-serif;font-size:.9rem;line-height:1.65;color:rgba(253,246,236,.85);text-align:left;}
+.tl-content strong{color:var(--gold);}
+.tl-content .tl-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);opacity:.8;margin-bottom:3px;}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.tl-item:nth-child(1){animation-delay:.05s}.tl-item:nth-child(2){animation-delay:.15s}
+.tl-item:nth-child(3){animation-delay:.25s}.tl-item:nth-child(4){animation-delay:.35s}
+.tl-item:nth-child(5){animation-delay:.45s}.tl-item:nth-child(6){animation-delay:.55s}
+
+/* LETTER REVEAL */
+.sealed-letter{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s;}
+.sealed-letter:active{transform:scale(1.06);}
+.letter-emoji{font-size:5rem;filter:drop-shadow(0 0 20px rgba(232,185,111,.5));animation:floatLetter 2.5s ease-in-out infinite;}
+@keyframes floatLetter{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.personal-letter-box{
+  background:linear-gradient(135deg,rgba(232,185,111,.08),rgba(176,142,224,.08));
+  border:1px solid rgba(232,185,111,.25);border-radius:16px;
+  padding:20px 16px;width:100%;text-align:left;
+  font-family:'DM Sans',sans-serif;font-size:clamp(.88rem,3.5vw,1rem);
+  line-height:1.95;color:rgba(253,246,236,.9);
+  animation:zoomIn .6s ease forwards;
+}
+.personal-letter-box .salutation{font-family:'Playfair Display',serif;font-style:italic;font-size:1.2em;color:var(--gold);margin-bottom:10px;display:block;}
+
+/* VOICE NOTE STYLE */
+.voice-card{
+  background:rgba(94,196,182,.08);border:1px solid rgba(94,196,182,.2);
+  border-radius:999px;padding:14px 20px;
+  display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;
+  transition:all .3s;font-family:'DM Sans',sans-serif;
+}
+.voice-card:active{transform:scale(.97);}
+.voice-avatar{font-size:1.8rem;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.voice-info{flex:1;text-align:left;}
+.voice-name{font-weight:700;font-size:.9rem;color:var(--cream);}
+.voice-msg{font-size:.78rem;color:rgba(253,246,236,.5);margin-top:2px;}
+.voice-bars{display:flex;align-items:center;gap:3px;height:22px;}
+.vb{width:3px;border-radius:2px;background:var(--teal);animation:vbarPulse 1s ease-in-out infinite;}
+.vb:nth-child(1){height:6px;animation-delay:0s}.vb:nth-child(2){height:14px;animation-delay:.1s}
+.vb:nth-child(3){height:20px;animation-delay:.2s}.vb:nth-child(4){height:10px;animation-delay:.3s}
+.vb:nth-child(5){height:16px;animation-delay:.4s}.vb:nth-child(6){height:8px;animation-delay:.5s}
+@keyframes vbarPulse{0%,100%{transform:scaleY(1);opacity:.5}50%{transform:scaleY(1.4);opacity:1}}
+.voice-text-reveal{
+  background:rgba(255,255,255,.04);border-radius:12px;padding:14px 12px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;line-height:1.75;
+  color:rgba(253,246,236,.88);width:100%;text-align:center;
+  border:1px solid rgba(255,255,255,.08);
+}
+
+/* GRATITUDE WALL */
+.gwall{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:100%;}
+.gwall-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:14px 10px;text-align:center;
+  font-family:'DM Sans',sans-serif;font-size:.82rem;line-height:1.6;
+  color:rgba(253,246,236,.85);cursor:pointer;transition:all .3s;
+  user-select:none;position:relative;overflow:hidden;
+}
+.gwall-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,185,111,.12),rgba(176,142,224,.12));opacity:0;transition:opacity .3s;}
+.gwall-card:active::before,.gwall-card.lit::before{opacity:1;}
+.gwall-card.lit{border-color:rgba(232,185,111,.4);transform:scale(1.03);}
+.gwall-card .gicon{font-size:1.6rem;margin-bottom:6px;display:block;}
+.gwall-card strong{color:var(--gold);display:block;font-size:.9rem;margin-bottom:4px;}
+
+/* PROMISE / VOW */
+.promise-wrap{display:flex;flex-direction:column;gap:10px;width:100%;}
+.promise-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:13px 12px;text-align:left;
+  font-family:'DM Sans',sans-serif;font-size:.88rem;line-height:1.6;
+  color:rgba(253,246,236,.85);cursor:pointer;transition:all .3s;
+  user-select:none;
+}
+.promise-item.checked{background:rgba(86,239,172,.1);border-color:var(--green);}
+.promise-check{font-size:1.4rem;flex-shrink:0;transition:transform .3s;}
+.promise-item.checked .promise-check{transform:scale(1.3) rotate(10deg);}
+
+/* STARS WISH */
+.stars-wish-wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;}
+.star-wish-btn{
+  font-size:1.8rem;cursor:pointer;transition:transform .2s;
+  filter:drop-shadow(0 0 8px rgba(255,220,100,.3));
+  user-select:none;
+}
+.star-wish-btn:active{transform:scale(1.5) rotate(20deg);}
+#starWishText{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(.95rem,3.5vw,1.1rem);color:var(--gold);
+  min-height:3em;transition:opacity .4s;text-align:center;line-height:1.7;
+}
+
+/* HEARTBEAT METER */
+.hb-meter{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;}
+.hb-heart-big{font-size:4rem;cursor:pointer;transition:transform .15s;filter:drop-shadow(0 0 20px rgba(232,112,112,.6));user-select:none;}
+.hb-heart-big:active{transform:scale(.85);}
+.hb-bar-wrap{width:100%;background:rgba(255,255,255,.08);border-radius:999px;height:14px;overflow:hidden;}
+.hb-bar{height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:999px;width:0%;transition:width .4s cubic-bezier(.34,1.56,.64,1);}
+.hb-label{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--rose);min-height:24px;}
+
+/* WISHING STARS FLOAT */
+.wish-star{position:fixed;pointer-events:none;font-size:1.2rem;z-index:400;animation:wishStarFly 2.5s ease-out forwards;}
+@keyframes wishStarFly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--wsx,0px),var(--wsy,-180px)) scale(.3) rotate(360deg)}}
+
+/* MEMORY MATCH GAME */
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:340px;}
+.match-card{aspect-ratio:1;border-radius:10px;cursor:pointer;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.6rem;transition:transform .2s,background .3s;user-select:none;}
+.match-card.flipped,.match-card.matched{background:rgba(94,196,182,.15);border-color:var(--teal);}
+.match-card.matched{background:rgba(86,239,172,.2);border-color:var(--green);animation:matchPop .4s ease;}
+@keyframes matchPop{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.match-card:active{transform:scale(.93);}
+#matchStatus{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.92rem;color:var(--gold);min-height:24px;}
+
+/* EMOJI CATCH GAME */
+.catch-area{width:100%;height:200px;position:relative;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;cursor:crosshair;touch-action:none;}
+.falling-emoji{position:absolute;font-size:1.8rem;cursor:pointer;user-select:none;animation:emojifall var(--ef,3s) linear forwards;}
+@keyframes emojifall{0%{top:-10%;opacity:1}100%{top:105%;opacity:.3}}
+#catchScore{font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--teal);}
+#catchBtn{padding:10px 28px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--ink);background:linear-gradient(135deg,var(--teal),#4db8aa);border:none;border-radius:999px;cursor:pointer;}
+
+/* WORD SCRAMBLE */
+.scramble-box{background:rgba(232,185,111,.08);border:1px solid rgba(232,185,111,.2);border-radius:16px;padding:18px;width:100%;text-align:center;}
+.scramble-word{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,7vw,2.5rem);color:var(--gold);letter-spacing:.18em;margin:8px 0;}
+.scramble-input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 14px;color:var(--cream);font-family:'DM Sans',sans-serif;font-size:1rem;width:100%;text-align:center;outline:none;}
+.scramble-input:focus{border-color:var(--gold);}
+#scrambleMsg{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--teal);min-height:22px;margin-top:6px;}
+#scrambleBtn{padding:10px 24px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;color:var(--ink);background:linear-gradient(135deg,var(--gold),#f0c080);border:none;border-radius:999px;cursor:pointer;margin-top:8px;}
+
+/* EMOJI QUIZ */
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;}
+.quiz-opt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 8px;font-family:'DM Sans',sans-serif;font-size:.85rem;color:var(--cream);cursor:pointer;transition:all .25s;text-align:center;}
+.quiz-opt:active{transform:scale(.97);}
+.quiz-opt.correct{background:rgba(86,239,172,.2);border-color:var(--green);color:var(--green);}
+.quiz-opt.wrong{background:rgba(232,112,112,.2);border-color:var(--rose);color:var(--rose);}
+.quiz-question{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,4vw,1.3rem);color:var(--cream);line-height:1.5;}
+#quizScore{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--gold);min-height:22px;}
+.quiz-emoji-q{font-size:2.5rem;display:block;margin-bottom:6px;}
+
+/* SENTENCE BUILDER */
+.sb-target{min-height:48px;background:rgba(232,185,111,.07);border:2px dashed rgba(232,185,111,.3);border-radius:12px;padding:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--cream);line-height:1.7;text-align:center;margin-bottom:10px;}
+.sb-words{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+.sb-word{padding:6px 12px;border-radius:999px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;background:rgba(176,142,224,.18);border:1px solid var(--lavender);color:var(--lavender);transition:all .2s;user-select:none;}
+.sb-word:active{transform:scale(.92);}
+.sb-word.used{opacity:.3;pointer-events:none;}
+#sbResult{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;color:var(--teal);min-height:22px;}
+#sbClear{padding:8px 20px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.82rem;color:var(--ink);background:rgba(232,185,111,.4);border:1px solid var(--gold);border-radius:999px;cursor:pointer;margin-top:6px;}
+
+/* MISSING METER */
+.missing-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;}
+.missing-face{font-size:4.5rem;transition:all .3s;filter:drop-shadow(0 0 16px rgba(232,112,112,.5));}
+.missing-bar-wrap{width:100%;background:rgba(255,255,255,.08);border-radius:999px;height:20px;overflow:hidden;}
+.missing-bar{height:100%;background:linear-gradient(90deg,var(--sky),var(--lavender),var(--rose));border-radius:999px;width:0%;transition:width .5s cubic-bezier(.34,1.2,.64,1);}
+.missing-btn{padding:12px 28px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--ink);background:linear-gradient(135deg,var(--lavender),#c8a8f0);border:none;border-radius:999px;cursor:pointer;}
+#missingLabel{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.95rem;color:var(--lavender);min-height:24px;}
+
+/* TRUTH OR DARE */
+.tod-card{background:linear-gradient(135deg,rgba(232,185,111,.1),rgba(176,142,224,.1));border:1px solid rgba(232,185,111,.25);border-radius:16px;padding:20px;width:100%;text-align:center;font-family:'DM Sans',sans-serif;font-size:clamp(.88rem,3.5vw,1rem);line-height:1.8;color:var(--cream);min-height:80px;display:flex;align-items:center;justify-content:center;}
+.tod-btns{display:flex;gap:10px;width:100%;}
+.tod-btn{flex:1;padding:12px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;border:none;border-radius:999px;cursor:pointer;transition:transform .15s;}
+.tod-btn:active{transform:scale(.95);}
+.tod-truth{color:var(--ink);background:linear-gradient(135deg,var(--teal),#4db8aa);}
+.tod-dare{color:var(--ink);background:linear-gradient(135deg,var(--rose),#f08080);}
+
+/* FILL THE BLANK */
+.ftb-sentence{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,4vw,1.2rem);color:var(--cream);line-height:1.9;text-align:center;}
+.ftb-blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--gold);color:var(--gold);font-style:normal;font-family:'DM Sans',sans-serif;font-weight:700;text-align:center;padding:0 4px;}
+.ftb-options{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;}
+.ftb-opt{padding:7px 14px;border-radius:999px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;background:rgba(94,196,182,.15);border:1px solid var(--teal);color:var(--teal);transition:all .2s;}
+.ftb-opt:active{transform:scale(.93);}
+.ftb-opt.right{background:rgba(86,239,172,.2);border-color:var(--green);color:var(--green);}
+.ftb-opt.wrong{background:rgba(232,112,112,.2);border-color:var(--rose);color:var(--rose);}
+#ftbScore{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--gold);min-height:22px;}
+
+/* ACROSTIC */
+.acrostic-wrap{display:flex;flex-direction:column;gap:6px;width:100%;}
+.acrostic-line{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;text-align:left;font-family:'DM Sans',sans-serif;font-size:.88rem;line-height:1.6;color:rgba(253,246,236,.88);animation:slideInLeft .5s cubic-bezier(.34,1.2,.64,1) backwards;}
+.acrostic-letter{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--gold);flex-shrink:0;line-height:1;width:30px;text-align:center;filter:drop-shadow(0 0 6px rgba(232,185,111,.5));}
+
+/* FLOWER BLOOM */
+.flower-wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+.flower-btn{font-size:2.4rem;cursor:pointer;transition:transform .25s;user-select:none;}
+.flower-btn:active{transform:scale(1.5) rotate(15deg);}
+#flowerMsg{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.95rem,3.5vw,1.1rem);color:var(--rose);min-height:2.5em;text-align:center;transition:opacity .3s;}
+
+/* FINGERPRINT PLEDGE */
+.pledge-area{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(232,185,111,.15),rgba(232,185,111,.03));border:2px dashed rgba(232,185,111,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:5rem;user-select:none;}
+.pledge-area.pledged{background:radial-gradient(circle,rgba(232,185,111,.35),rgba(232,185,111,.1));border-color:var(--gold);border-style:solid;box-shadow:0 0 30px rgba(232,185,111,.4);}
+#pledgeMsg{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.95rem,3.5vw,1.1rem);color:var(--gold);text-align:center;min-height:3em;line-height:1.7;transition:opacity .4s;}
+
+/* CANDLE WISH */
+.candle-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.candle-btn{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;user-select:none;}
+.candle-flame{font-size:2rem;transition:all .3s;}
+.candle-body{font-size:1.2rem;}
+.candle-btn.blown .candle-flame{opacity:.12;transform:scale(.4);}
+#candleMsg{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--gold);min-height:22px;}
+
+/* STICKER BOOK */
+.sticker-book{position:relative;width:100%;min-height:180px;background:rgba(255,255,255,.96);border-radius:16px;padding:14px;overflow:hidden;}
+.sticker-book-text{font-family:'DM Sans',sans-serif;color:#2a1a4a;font-size:.88rem;line-height:1.8;text-align:center;}
+.sticker{position:absolute;font-size:2rem;cursor:pointer;user-select:none;transition:transform .2s;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) backwards;}
+.sticker:active{transform:scale(1.5) rotate(25deg);}
+.sticker-palette{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.sticker-opt{font-size:1.8rem;cursor:pointer;user-select:none;transition:transform .2s;}
+.sticker-opt:active{transform:scale(1.4);}
+#stickerMsg{font-family:'DM Sans',sans-serif;font-weight:700;font-size:.85rem;color:var(--teal);min-height:20px;}
+
+/* WAX SEAL */
+.wax-seal{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#e87070,#c05050);display:flex;align-items:center;justify-content:center;font-size:3rem;cursor:pointer;user-select:none;box-shadow:0 0 30px rgba(232,112,112,.5),inset 0 2px 8px rgba(255,255,255,.2);transition:all .3s;animation:heartbeat 1.5s infinite;}
+.wax-seal:active,.wax-seal.broken{animation:none;transform:scale(1.1);box-shadow:0 0 50px rgba(232,112,112,.8);}
+.sealed-content{width:100%;animation:zoomIn .7s cubic-bezier(.34,1.2,.64,1) backwards;}
+
+/* SNAPSHOT DIARY */
+.snapshot-book{display:flex;flex-direction:column;gap:10px;width:100%;}
+.snapshot-page{background:rgba(255,255,255,.96);border-radius:12px;padding:14px 16px;font-family:'DM Sans',sans-serif;font-size:.88rem;color:#2a1a4a;line-height:1.75;cursor:pointer;transition:all .3s;box-shadow:3px 4px 14px rgba(0,0,0,.3);border-left:4px solid var(--gold);position:relative;}
+.snapshot-page::before{content:attr(data-date);position:absolute;top:10px;right:14px;font-size:.72rem;color:#888;font-style:italic;}
+.snapshot-page.opened{background:rgba(255,255,255,1);transform:scale(1.02);}
+.snapshot-page .snap-icon{font-size:1.3rem;margin-right:6px;}
+.snapshot-page strong{color:#7c3aed;}
+</style>
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div id="finalGlow"></div>
+<div id="page">
+<div id="wrapper">
+
+<!-- SLIDE 0: TITLE -->
+<div class="slide active" id="s0">
+  <div class="tag">&#x2728; A Farewell to Remember</div>
+  <h1>A Long <em>Goodbye</em> &#x1F48C;</h1>
+  <p class="body-text">To our beloved <strong>Teacher</strong> and every amazing <strong>Classmate</strong> &#8212; this chapter may close, but the story never ends.</p>
+  <div class="wave-row"><span>&#x1F44B;</span><span>&#x1F44B;</span><span>&#x1F44B;</span><span>&#x1F44B;</span><span>&#x1F44B;</span></div>
+  <p style="font-size:.82rem;opacity:.4;">Press Next to begin the journey &#x2193;</p>
+</div>
+
+<!-- SLIDE 1: TEACHER LETTER -->
+<div class="slide" id="s1">
+  <div class="tag">&#x1F4DA; Dear Teacher</div>
+  <div class="letter-box">
+    Dear <strong>Teacher</strong>,<br><br>
+    You were never just someone who taught lessons from a book.
+    You stayed late to explain things twice,
+    believed in us when we did not believe in ourselves,
+    and turned ordinary school days into extraordinary memories we will carry forever.<br><br>
+    You dealt with our noise, our laziness, our excuses &#8212;
+    and still showed up every single day with patience and love.
+    That is not just teaching. That is a superpower.<br><br>
+    Every correction, every red mark on our papers, every stern look &#8212;
+    was you caring. And we see that now.<br><br>
+    <em>Thank you for shaping who we are becoming.</em> &#x1F33B;
+  </div>
+</div>
+
+<!-- SLIDE 2: SURPRISE #1 COUNTDOWN -->
+<div class="slide" id="s2">
+  <div class="tag">&#x1F389; SURPRISE #1 &#8212; Countdown</div>
+  <p class="body-text">A special countdown just for you...</p>
+  <div id="countNum">3</div>
+  <p id="countMsg">&#x1F38A; WE LOVE YOU TEACHER! &#x1F38A;</p>
+</div>
+
+<!-- SLIDE 3: MEMORIES (EXPANDED) -->
+<div class="slide" id="s3">
+  <div class="tag">&#x1F4AD; Memories We Will Keep Forever</div>
+  <h2>Unforgettable Moments</h2>
+  <div class="memory-grid">
+    <div class="mem-card"><span class="mem-icon">&#x1F602;</span>That one joke that made the whole class lose it</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4DD;</span>Last-minute cramming 10 minutes before the exam</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F371;</span>Yuan sharing food like a class canteen &#x1F35C;</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F62C;</span>Dacoco being buraot about literally everything &#x1F605;</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F634;</span>That one person sleeping but still answering correctly</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F3C3;</span>Racing to our seats the second we heard footsteps</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4F1;</span>Group chats blowing up at midnight before a deadline</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F92B;</span>The whole class going silent when teacher asked who did it</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F3A4;</span>Group presentations that somehow went better than expected</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F604;</span>Random bursts of laughter for no reason at all</div>
+  </div>
+</div>
+
+<!-- SLIDE 4: CLASSMATE LETTER -->
+<div class="slide" id="s4">
+  <div class="tag">&#x1F9D1;&#x200D;&#x1F91D;&#x200D;&#x1F9D1; Dear Classmates</div>
+  <div class="letter-box">
+    Dear <strong style="color:var(--teal)">Classmates</strong>,<br><br>
+    We started as strangers seated by the alphabet or by luck.
+    We ended up as something much more &#8212; partners in chaos,
+    teammates in confusion, and friends through it all.<br><br>
+    The hallways, the group chats at midnight, the "did you do the homework?" texts,
+    the borrowed pens that were never returned,
+    the shared snacks from <strong>Yuan</strong>, the complaints from <strong>Dacoco</strong> &#8212;
+    these small things were actually the biggest things.<br><br>
+    We fought, we laughed, we stressed together, we passed together.
+    Some of us almost gave up but someone always pulled us back.<br><br>
+    No matter where life takes each of us,
+    I hope we remember: <em>we grew up together.</em>
+    And that is priceless. &#x1F49B;
+  </div>
+</div>
+
+<!-- SLIDE 5: SURPRISE #2 TYPEWRITER -->
+<div class="slide" id="s5">
+  <div class="tag">&#x1F4AC; SURPRISE #2 &#8212; Message Reveals</div>
+  <h2>Words That Need to Be Said</h2>
+  <div class="tw-wrap"><span id="twText"></span><span id="twCursor"></span></div>
+  <p style="font-size:.78rem;opacity:.35;">Watch the messages appear one by one...</p>
+</div>
+
+<!-- SLIDE 6: POLAROIDS -->
+<div class="slide" id="s6">
+  <div class="tag">&#x1F4F8; SURPRISE #3 &#8212; Memory Wall</div>
+  <h2>Our Little Photo Album</h2>
+  <div class="polaroid-wrap">
+    <div class="polaroid"><div class="photo" style="background:#fff3e0">&#x1F393;</div>Graduation</div>
+    <div class="polaroid"><div class="photo" style="background:#e3f2fd">&#x1F3EB;</div>Our Room</div>
+    <div class="polaroid"><div class="photo" style="background:#fce4ec">&#x1F382;</div>Birthdays</div>
+    <div class="polaroid"><div class="photo" style="background:#e8f5e9">&#x1F31F;</div>Award Days</div>
+  </div>
+  <p style="font-size:.78rem;opacity:.35;">Tap the photos! &#x1F4F7;</p>
+</div>
+
+<!-- SLIDE 7: NAMES -->
+<div class="slide" id="s7">
+  <div class="tag">&#x1F4AC; Every Name, Every Memory</div>
+  <blockquote class="quote">
+    &#8220;Don&#39;t cry because it&#39;s over. Smile because it happened.&#8221;<br>
+    <span style="font-size:.85rem;opacity:.6;font-style:normal">&#8212; Dr. Seuss</span>
+  </blockquote>
+  <p class="body-text">Every name below is a universe of memories. &#x1F30D;</p>
+  <div class="name-list" id="nameList"></div>
+</div>
+
+<!-- SLIDE 8: SURPRISE #4 RAINBOW EXPLOSION -->
+<div class="slide" id="s8">
+  <div class="tag">&#x1F308; SURPRISE #4 &#8212; Grand Explosion</div>
+  <div class="surprise-text">YOU ARE ALL AMAZING!! &#x1F386;</div>
+  <p class="body-text">This is not goodbye forever.<br>It is <strong>"see you on the other side."</strong></p>
+  <div class="big-heart">&#x2764;&#xFE0F;</div>
+</div>
+
+<!-- SLIDE 9: SURPRISE #5 ENVELOPE -->
+<div class="slide" id="s9">
+  <div class="tag">&#x1F510; SURPRISE #5 &#8212; Secret Message</div>
+  <p class="body-text">Tap the envelope to unlock a hidden message &#x1F447;</p>
+  <div id="envelope" style="font-size:5rem;cursor:pointer;transition:all .3s;user-select:none;" onclick="revealSecret()">&#x1F4E9;</div>
+  <div id="secretMsg" style="display:none;animation:zoomIn .6s ease forwards;width:100%;">
+    <div class="letter-box" style="text-align:center;">
+      &#x1F31F; This class was <strong>one in a million.</strong> &#x1F31F;<br><br>
+      Every laugh, every struggle, every shared snack from Yuan,
+      every buraot moment from Dacoco &#8212;<br>
+      it all made us <em>us.</em><br><br>
+      Wherever you go next, carry this:<br><br>
+      <strong style="color:var(--gold);font-size:1.1em;">You were never just a classmate.<br>You are a memory I will keep forever.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 10: SURPRISE #6 SPIN WHEEL -->
+<div class="slide" id="s10">
+  <div class="tag">&#x1F3A1; SURPRISE #6 &#8212; Spin the Wheel!</div>
+  <h2>Who gets the spotlight?</h2>
+  <canvas id="wheelCanvas" width="260" height="260"></canvas>
+  <button id="spinBtn" onclick="spinWheel()">&#x1F3B0; SPIN!</button>
+  <div id="spinResult" style="opacity:0;"></div>
+</div>
+
+<!-- SLIDE 11: SURPRISE #7 TRUTH BOMBS -->
+<div class="slide" id="s11">
+  <div class="tag">&#x1F4A3; SURPRISE #7 &#8212; Class Truth Bombs</div>
+  <h2>We All Know It&#39;s True &#x1F605;</h2>
+  <div class="truth-card" id="truthCard">Press the button for a truth bomb! &#x1F4A5;</div>
+  <button id="truthBtn" onclick="nextTruth()">&#x1F4A5; Drop the Truth!</button>
+</div>
+
+<!-- SLIDE 12: SURPRISE #8 BINGO -->
+<div class="slide" id="s12">
+  <div class="tag">&#x1F3B2; SURPRISE #8 &#8212; Class Bingo!</div>
+  <h2>Tap what happened to you! &#x1F447;</h2>
+  <div class="bingo-grid" id="bingoGrid"></div>
+  <div id="bingoMsg"></div>
+</div>
+
+<!-- SLIDE 13: SURPRISE #9 AWARDS -->
+<div class="slide" id="s13">
+  <div class="tag">&#x1F3C6; SURPRISE #9 &#8212; Class Awards</div>
+  <h2>Official Class Awards &#x1F947;</h2>
+  <div class="memory-grid">
+    <div class="mem-card"><span class="mem-icon">&#x1F35C;</span><strong style="color:var(--gold)">Best Food Sharer</strong><br>Yuan &#x1F451;</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F62C;</span><strong style="color:var(--rose)">Most Buraot</strong><br>Dacoco &#x1F605;</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F60A;</span><strong style="color:var(--gold)">Best Smile</strong><br>Katelyn</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4A4;</span><strong style="color:var(--gold)">Nap Champion</strong><br>Badong</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F9E0;</span><strong style="color:var(--gold)">Most Likely Famous</strong><br>Raven</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4F1;</span><strong style="color:var(--gold)">Always on Phone</strong><br>Dave</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F91D;</span><strong style="color:var(--gold)">Most Helpful</strong><br>Princess</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F60E;</span><strong style="color:var(--gold)">Most Chill</strong><br>Zach</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4AA;</span><strong style="color:var(--gold)">Most Determined</strong><br>Alfred</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F929;</span><strong style="color:var(--gold)">Class Comedian</strong><br>Jimwel</div>
+  </div>
+</div>
+
+<!-- SLIDE 14: SURPRISE #10 BALLOONS -->
+<div class="slide" id="s14">
+  <div class="tag">&#x1F388; SURPRISE #10 &#8212; Wish Balloons</div>
+  <h2>Tap a balloon for a personal wish!</h2>
+  <div id="balloonWrap" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;"></div>
+  <p id="wishText" style="font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;color:var(--teal);min-height:48px;transition:opacity .4s;opacity:0;max-width:400px;text-align:center;"></p>
+</div>
+
+<!-- SLIDE 15: SURPRISE #11 PUZZLE -->
+<div class="slide" id="s15">
+  <div class="tag">&#x1F9E9; SURPRISE #11 &#8212; Memory Puzzle</div>
+  <h2>Tap each piece to unlock a memory!</h2>
+  <div class="puzzle-grid" id="puzzleGrid"></div>
+  <p style="font-size:.78rem;opacity:.35;margin-top:4px;">Reveal all 9 pieces!</p>
+</div>
+
+<!-- SLIDE 16: SURPRISE #12 ROAST -->
+<div class="slide" id="s16">
+  <div class="tag">&#x1F525; SURPRISE #12 &#8212; Class Roast</div>
+  <h2>With Love, Of Course &#x1F605;</h2>
+  <div class="roast-box">
+    &#x1F1F5;&#x1F1ED; <strong>Dacoco</strong> &#8212; Most likely to complain about something that already finished 3 days ago. &#x1F62C;<br><br>
+    &#x1F35C; <strong>Yuan</strong> &#8212; The reason everyone gained weight this school year. No regrets though. &#x1F60B;<br><br>
+    &#x1F4F1; <strong>Dave</strong> &#8212; Was on the phone during every single lesson. Yet somehow passed. &#x1F92F;<br><br>
+    &#x1F634; <strong>Badong</strong> &#8212; His naps were longer than some subjects. Respect.<br><br>
+    &#x1F4DA; <strong>Jimwel</strong> &#8212; Asked "teacher what page" every single class. Every. Single. Class. &#x1F602;<br><br>
+    &#x1F3A4; <strong>Raven</strong> &#8212; Already rehearsing an acceptance speech for an award they have not won yet. &#x1F31F;
+  </div>
+</div>
+
+<!-- SLIDE 17: SURPRISE #13 OUR JOURNEY TIMELINE -->
+<div class="slide" id="s17">
+  <div class="tag">&#x23F3; SURPRISE #13 &#8212; Our Journey</div>
+  <h2>How We Got Here &#x1F4C5;</h2>
+  <div class="timeline" id="timelineWrap">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-label">Day One</div>
+        <strong>We were strangers.</strong> Nervous, quiet, sitting in assigned seats, not knowing yet what this class would become.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-label">First Weeks</div>
+        The awkward silences broke. Someone made a joke. <strong>Someone laughed too loud.</strong> And just like that, we started becoming us.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-label">Middle of the Year</div>
+        Deadlines hit us. <strong>We panicked together.</strong> We complained together. We almost gave up together. But we didn't.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-label">The Hard Days</div>
+        Some days were genuinely rough. But someone always had a snack from Yuan, a joke from Jimwel, or a <strong>shoulder you didn't know you needed.</strong>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-label">Near the End</div>
+        We started realizing: <strong>this was going to be over.</strong> And somehow that made every ordinary day feel like the most important day.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <div class="tl-label">Right Now &#x1F4AB;</div>
+        We made it. <strong>We actually made it.</strong> And every single step of the way, we made it together. That is the whole story.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 18: SURPRISE #14 PERSONAL LETTERS DROP -->
+<div class="slide" id="s18">
+  <div class="tag">&#x1F48C; SURPRISE #14 &#8212; A Letter Just for You</div>
+  <h2>Open It. We Mean It.</h2>
+  <div id="letterDropWrap" style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;">
+    <div class="sealed-letter" id="sealedLetter" onclick="openPersonalLetter()">
+      <div class="letter-emoji">&#x1F4E8;</div>
+      <p style="font-size:.82rem;opacity:.45;font-family:'DM Sans',sans-serif;">Tap to open &#x1F447;</p>
+    </div>
+    <div id="personalLetterContent" style="display:none;width:100%;">
+      <div class="personal-letter-box">
+        <span class="salutation">To whoever is reading this right now,</span>
+        You might not realize it, but you made this class better just by being in it.<br><br>
+        The way you showed up even on the days you didn't want to.<br>
+        The way you stayed, even when things were hard.<br>
+        The way you laughed, even when you were stressed.<br><br>
+        Someone in this room noticed. <strong style="color:var(--gold)">Someone always noticed.</strong><br><br>
+        You were never invisible here. You were never just a face in the crowd.<br>
+        You were the inside joke, the borrowed pen, the missed assignment reminder,<br>
+        the person who made this specific class feel like <em style="color:var(--teal)">home</em>.<br><br>
+        So if nobody told you today:<br>
+        <strong style="color:var(--gold);font-size:1.05em;">We are so glad you existed in this chapter of our lives.</strong><br><br>
+        Please don't forget us. &#x1F49B;
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 19: SURPRISE #15 VOICE NOTES FROM CLASSMATES -->
+<div class="slide" id="s19">
+  <div class="tag">&#x1F3A7; SURPRISE #15 &#8212; Voice Notes</div>
+  <h2>Things We Never Said Out Loud</h2>
+  <p class="body-text" style="font-size:.82rem;opacity:.6;">Tap each card to hear what your classmates wish they said sooner.</p>
+  <div style="display:flex;flex-direction:column;gap:8px;width:100%;" id="voiceNoteWrap"></div>
+</div>
+
+<!-- SLIDE 20: SURPRISE #16 GRATITUDE WALL -->
+<div class="slide" id="s20">
+  <div class="tag">&#x1F9E1; SURPRISE #16 &#8212; Gratitude Wall</div>
+  <h2>Things This Class Gave Us</h2>
+  <p class="body-text" style="font-size:.82rem;opacity:.55;">Tap each one to light it up &#x2728;</p>
+  <div class="gwall" id="gwall"></div>
+  <p id="gwallMsg" style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--lavender);min-height:24px;margin-top:4px;"></p>
+</div>
+
+<!-- SLIDE 21: SURPRISE #17 STAR WISHES -->
+<div class="slide" id="s21">
+  <div class="tag">&#x1F320; SURPRISE #17 &#8212; Wish on a Star</div>
+  <h2>One wish for each of you &#x2728;</h2>
+  <div class="stars-wish-wrap" id="starsWishWrap"></div>
+  <p id="starWishText" style="opacity:0;"></p>
+  <p style="font-size:.78rem;opacity:.35;">Tap a star to send a wish &#x1F447;</p>
+</div>
+
+<!-- SLIDE 22: SURPRISE #18 THE PROMISES -->
+<div class="slide" id="s22">
+  <div class="tag">&#x1F91D; SURPRISE #18 &#8212; Our Promises</div>
+  <h2>What We Promise Each Other</h2>
+  <p class="body-text" style="font-size:.82rem;opacity:.55;">Tap each promise to seal it forever.</p>
+  <div class="promise-wrap" id="promiseWrap"></div>
+</div>
+
+<!-- SLIDE 23: SURPRISE #19 HEARTBEAT COUNTER -->
+<div class="slide" id="s23">
+  <div class="tag">&#x1F493; SURPRISE #19 &#8212; How Much We Love This Class</div>
+  <h2>Tap the heart. Fill it up.</h2>
+  <div class="hb-meter">
+    <div class="hb-heart-big" id="hbHeart" onclick="tapHeart()">&#x2764;&#xFE0F;</div>
+    <div class="hb-bar-wrap"><div class="hb-bar" id="hbBar"></div></div>
+    <div class="hb-label" id="hbLabel">Start tapping... &#x1F447;</div>
+    <p style="font-size:.78rem;opacity:.4;font-family:'DM Sans',sans-serif;">How many taps until it overflows?</p>
+  </div>
+</div>
+
+<!-- SLIDE 24: SURPRISE #20 THE THINGS WE'LL MISS -->
+<div class="slide" id="s24">
+  <div class="tag">&#x1F97A; SURPRISE #20 &#8212; What We'll Miss Most</div>
+  <h2>The Honest List &#x1F4DD;</h2>
+  <div class="letter-box" style="text-align:left;">
+    We will miss <strong>the chaos of this classroom.</strong><br>
+    The way everyone talked over each other and somehow still understood.<br><br>
+    We will miss <strong>Yuan&#39;s food</strong> appearing like magic at exactly the right moment.<br>
+    We will miss <strong>Dacoco&#39;s complaints</strong> that were somehow always valid.<br>
+    We will miss the person who always had a charger.<br>
+    We will miss the person who always had an excuse.<br><br>
+    We will miss <strong>Teacher&#39;s voice</strong> — even the stern one. <em>Especially</em> the stern one.<br>
+    We will miss feeling like no matter how hard things got outside,<br>
+    <em style="color:var(--teal)">inside this room, we were safe.</em><br><br>
+    We will miss being a <strong>we.</strong><br><br>
+    That&#39;s the thing about good things &#8212; you never fully appreciate them<br>
+    until you&#39;re already in the middle of missing them. &#x1F49B;
+  </div>
+</div>
+
+<!-- SLIDE 25: SURPRISE #21 ONE LAST MESSAGE -->
+<div class="slide" id="s25">
+  <div class="tag">&#x1F30C; SURPRISE #21 &#8212; The Very Last Thing</div>
+  <h2 style="color:var(--gold);">Read This Slowly.</h2>
+  <div class="letter-box" style="text-align:center;line-height:2.1;font-size:clamp(.95rem,3.5vw,1.05rem);">
+    Years from now,<br>
+    when life gets loud and overwhelming<br>
+    and you forget what it felt like to belong somewhere&#8212;<br><br>
+    <strong>Remember this class.</strong><br><br>
+    Remember the laughter that echoed in those hallways.<br>
+    Remember the feeling of having people who got you,<br>
+    even before you got yourself.<br><br>
+    You were loved here.<br>
+    <strong style="color:var(--gold);font-size:1.15em;">You were really, truly loved here.</strong><br><br>
+    <em style="color:var(--teal);">And that&#39;s something nobody can ever take away from you.</em><br><br>
+    &#x1F49B; &#x2728; &#x1F393;
+  </div>
+</div>
+
+<!-- OLD SLIDE 17 BECOMES 26: FINAL FAREWELL -->
+
+<!-- SLIDE 27: SURPRISE #22 SNAPSHOT DIARY -->
+<div class="slide" id="s27">
+  <div class="tag">&#x1F4D3; SURPRISE #22 &#8212; Class Diary</div>
+  <h2>Pages We Never Wrote Down</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">Tap each diary entry to open it.</p>
+  <div class="snapshot-book" id="snapshotBook"></div>
+</div>
+
+<!-- SLIDE 28: SURPRISE #23 MEMORY MATCH GAME -->
+<div class="slide" id="s28">
+  <div class="tag">&#x1F9E0; SURPRISE #23 &#8212; Memory Match Game</div>
+  <h2>Remember Us? Prove It! &#x1F60E;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">Match the pairs &#x2014; every match is a memory of this class.</p>
+  <div class="match-grid" id="matchGrid"></div>
+  <div id="matchStatus">Find all 8 pairs! &#x1F49B;</div>
+  <button id="matchReset" onclick="buildMatchGame(true)" style="padding:8px 20px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.82rem;color:var(--ink);background:rgba(232,185,111,.35);border:1px solid var(--gold);border-radius:999px;cursor:pointer;margin-top:4px;">&#x1F504; Play Again</button>
+</div>
+
+<!-- SLIDE 29: SURPRISE #24 FILL THE BLANK GAME -->
+<div class="slide" id="s29">
+  <div class="tag">&#x270D;&#xFE0F; SURPRISE #24 &#8212; Fill the Blank</div>
+  <h2>You Already Know the Answers &#x1F49B;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">Complete the sentence about your class.</p>
+  <div class="scramble-box" id="ftbBox">
+    <div class="ftb-sentence" id="ftbSentence"></div>
+    <div class="ftb-options" id="ftbOptions"></div>
+    <div id="ftbScore"></div>
+  </div>
+</div>
+
+<!-- SLIDE 30: SURPRISE #25 TRUTH OR DARE (EMOTIONAL EDITION) -->
+<div class="slide" id="s30">
+  <div class="tag">&#x1F496; SURPRISE #25 &#8212; Emotional Truth or Dare</div>
+  <h2>No Wrong Answers Here &#x1F97A;</h2>
+  <div class="tod-card" id="todCard">Press Truth or Dare to begin... &#x1F447;</div>
+  <div class="tod-btns">
+    <button class="tod-btn tod-truth" onclick="drawTOD('truth')">&#x1F4AC; Truth</button>
+    <button class="tod-btn tod-dare" onclick="drawTOD('dare')">&#x1F525; Dare</button>
+  </div>
+</div>
+
+<!-- SLIDE 31: SURPRISE #26 EMOJI QUIZ -->
+<div class="slide" id="s31">
+  <div class="tag">&#x1F914; SURPRISE #26 &#8212; Class Emoji Quiz</div>
+  <h2>How Well Do You Know This Class? &#x1F3AF;</h2>
+  <div id="quizWrap">
+    <span class="quiz-emoji-q" id="quizEmoji"></span>
+    <div class="quiz-question" id="quizQ"></div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div id="quizScore"></div>
+  </div>
+</div>
+
+<!-- SLIDE 32: SURPRISE #27 WORD SCRAMBLE -->
+<div class="slide" id="s32">
+  <div class="tag">&#x1F524; SURPRISE #27 &#8212; Word Scramble</div>
+  <h2>Unscramble the Feeling &#x1F62D;</h2>
+  <div class="scramble-box">
+    <p style="font-size:.8rem;opacity:.5;font-family:'DM Sans',sans-serif;margin-bottom:8px;">Unscramble this word that describes your class:</p>
+    <div class="scramble-word" id="scrambleDisplay"></div>
+    <input class="scramble-input" id="scrambleInput" placeholder="Type your answer..." autocomplete="off"/>
+    <div id="scrambleMsg"></div>
+    <button id="scrambleBtn" onclick="checkScramble()">&#x2728; Check Answer</button>
+    <button onclick="nextScramble()" style="padding:10px 18px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.82rem;color:var(--cream);background:rgba(94,196,182,.2);border:1px solid var(--teal);border-radius:999px;cursor:pointer;margin-top:6px;margin-left:6px;">Next Word &#x27A1;</button>
+  </div>
+</div>
+
+<!-- SLIDE 33: SURPRISE #28 EMOJI CATCH GAME -->
+<div class="slide" id="s33">
+  <div class="tag">&#x1F90D; SURPRISE #28 &#8212; Catch the Love!</div>
+  <h2>Tap the Hearts Before They Fall &#x1F49B;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">Tap falling hearts &#x2014; each one is love from your classmates.</p>
+  <div class="catch-area" id="catchArea"></div>
+  <div id="catchScore">Score: 0 &#x2764;&#xFE0F;</div>
+  <button id="catchBtn" onclick="startCatchGame()">&#x1F49B; Start Catching!</button>
+  <div id="catchMsg" style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:.88rem;color:var(--rose);min-height:20px;"></div>
+</div>
+
+<!-- SLIDE 34: SURPRISE #29 ACROSTIC POEM -->
+<div class="slide" id="s34">
+  <div class="tag">&#x1F4DC; SURPRISE #29 &#8212; A Poem Just for Us</div>
+  <h2>C-L-A-S-S &#x2728;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">An acrostic poem written about who we were.</p>
+  <div class="acrostic-wrap" id="acrosticWrap"></div>
+</div>
+
+<!-- SLIDE 35: SURPRISE #30 MISSING YOU METER -->
+<div class="slide" id="s35">
+  <div class="tag">&#x1F97A; SURPRISE #30 &#8212; The Missing Meter</div>
+  <h2>How Much Will You Miss This? &#x1F4AF;</h2>
+  <div class="missing-wrap">
+    <div class="missing-face" id="missingFace">&#x1F610;</div>
+    <div class="missing-bar-wrap"><div class="missing-bar" id="missingBar"></div></div>
+    <div id="missingLabel">Press to measure the missing...</div>
+    <button class="missing-btn" onclick="addMissing()">&#x1F97A; I Miss This Class</button>
+  </div>
+</div>
+
+<!-- SLIDE 36: SURPRISE #31 FLOWER BLOOM -->
+<div class="slide" id="s36">
+  <div class="tag">&#x1F338; SURPRISE #31 &#8212; A Garden of Goodbyes</div>
+  <h2>Bloom One Last Time &#x1F33A;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">Each flower holds a message from the class. Tap them all.</p>
+  <div class="flower-wrap" id="flowerWrap"></div>
+  <p id="flowerMsg" style="opacity:0;"></p>
+</div>
+
+<!-- SLIDE 37: SURPRISE #32 SENTENCE BUILDER -->
+<div class="slide" id="s37">
+  <div class="tag">&#x1F9E9; SURPRISE #32 &#8212; Build Our Story</div>
+  <h2>Put the words together &#x2728;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">Tap words in order to build a sentence about this class.</p>
+  <div class="sb-target" id="sbTarget">Tap words below to build the sentence...</div>
+  <div class="sb-words" id="sbWords"></div>
+  <div id="sbResult"></div>
+  <button id="sbClear" onclick="resetSentence()">&#x1F504; Reset</button>
+</div>
+
+<!-- SLIDE 38: SURPRISE #33 FINGERPRINT PLEDGE -->
+<div class="slide" id="s38">
+  <div class="tag">&#x1F91E; SURPRISE #33 &#8212; Leave Your Mark</div>
+  <h2>Press Your Heart Here &#x1F4AB;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">Place your finger on the seal below and make a pledge to never forget this class.</p>
+  <div class="pledge-area" id="pledgeArea" onclick="makePledge()">&#x1F90F;</div>
+  <p id="pledgeMsg">Waiting for your pledge... &#x1F447;</p>
+</div>
+
+<!-- SLIDE 39: SURPRISE #34 CANDLE WISHES -->
+<div class="slide" id="s39">
+  <div class="tag">&#x1F56F;&#xFE0F; SURPRISE #34 &#8212; Blow a Candle, Make a Wish</div>
+  <h2>One Wish Per Flame &#x2728;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">Tap each candle to blow it out and reveal a wish for your future.</p>
+  <div class="candle-row" id="candleRow"></div>
+  <div id="candleMsg"></div>
+</div>
+
+<!-- SLIDE 40: SURPRISE #35 STICKER BOOK -->
+<div class="slide" id="s40">
+  <div class="tag">&#x1F4F8; SURPRISE #35 &#8212; Decorate Our Memory</div>
+  <h2>Add Stickers to Our Story &#x1F3A8;</h2>
+  <div class="sticker-book" id="stickerBook">
+    <p class="sticker-book-text">This is our class scrapbook.<br><strong>Add stickers to decorate it.</strong><br>Fill it with love before we go.</p>
+  </div>
+  <div id="stickerMsg">Tap a sticker to add it! &#x1F447;</div>
+  <div class="sticker-palette" id="stickerPalette"></div>
+</div>
+
+<!-- SLIDE 41: SURPRISE #36 HIDDEN LOVE LETTERS -->
+<div class="slide" id="s41">
+  <div class="tag">&#x1F48C; SURPRISE #36 &#8212; Hidden Love Letters</div>
+  <h2>Found in the Drawer of Time &#x1F4AB;</h2>
+  <div class="letter-box">
+    <em style="color:var(--teal);font-style:normal;font-weight:600;">To the one who always sat quietly:</em><br>
+    You were the backbone of this class. We saw you notice every little thing,<br>remember every birthday, check on everyone else.<br>
+    <strong>You were the glue. You always were.</strong><br><br>
+    <em style="color:var(--teal);font-style:normal;font-weight:600;">To the one who was always laughing:</em><br>
+    You made the hardest days survivable. We needed that more than you know.<br>
+    <strong>Never lose that laugh. The world needs it.</strong><br><br>
+    <em style="color:var(--teal);font-style:normal;font-weight:600;">To the one who almost gave up:</em><br>
+    You didn&#39;t. You stayed. And that took more courage than anyone saw.<br>
+    <strong>We are so proud of you. We really are.</strong> &#x1F49B;
+  </div>
+</div>
+
+<!-- SLIDE 42: SURPRISE #37 HIGHLIGHT REEL -->
+<div class="slide" id="s42">
+  <div class="tag">&#x1F3AC; SURPRISE #37 &#8212; Our Highlight Reel</div>
+  <h2>If Our Year Was a Movie &#x1F3A5;</h2>
+  <div class="memory-grid">
+    <div class="mem-card"><span class="mem-icon">&#x1F3A6;</span><strong style="color:var(--gold)">Opening Scene</strong><br>Day One nervousness, assigned seats, awkward smiles</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4A5;</span><strong style="color:var(--rose)">Plot Twist</strong><br>The exam nobody studied for. We all passed somehow.</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F35C;</span><strong style="color:var(--teal)">Best Scene</strong><br>Yuan's food appearing at exactly the right moment. Every time.</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F602;</span><strong style="color:var(--lavender)">Comedy Relief</strong><br>Dacoco's complaints. Jimwel asking "what page." Every class.</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F62D;</span><strong style="color:var(--sky)">The Emotional Part</strong><br>When we realized this was almost over. And we weren't ready.</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F393;</span><strong style="color:var(--green)">The Ending</strong><br>We made it. Proud, exhausted, grateful. All at once.</div>
+  </div>
+</div>
+
+<!-- SLIDE 43: SURPRISE #38 THE 3AM TEXTS -->
+<div class="slide" id="s43">
+  <div class="tag">&#x1F4F1; SURPRISE #38 &#8212; The 3AM Texts</div>
+  <h2>Messages Sent in the Dark &#x1F319;</h2>
+  <div class="letter-box" style="font-size:.88rem;">
+    &#x1F4AC; <strong>&ldquo;did you do the homework?&rdquo;</strong> &#x2014; Sent 11:58 PM<br><br>
+    &#x1F4AC; <strong>&ldquo;wait what was the assignment again?&rdquo;</strong> &#x2014; Sent 12:13 AM<br><br>
+    &#x1F4AC; <strong>&ldquo;ok i give up. see you tomorrow lol&rdquo;</strong> &#x2014; Sent 1:04 AM<br><br>
+    &#x1F4AC; <strong>&ldquo;guys i finished it!!!&rdquo;</strong> &#x2014; Sent 2:47 AM<br><br>
+    &#x1F4AC; <strong>&ldquo;wait can i copy yours real quick&rdquo;</strong> &#x2014; Sent 6:58 AM<br><br>
+    <em style="color:var(--teal);">These were the real conversations. The ones nobody screenshots but everybody remembers.
+    Unglamorous, chaotic, and full of love. That was us.</em> &#x1F49C;
+  </div>
+</div>
+
+<!-- SLIDE 44: SURPRISE #39 THE UNSENT MESSAGES -->
+<div class="slide" id="s44">
+  <div class="tag">&#x1F4EC; SURPRISE #39 &#8212; Unsent Messages</div>
+  <h2>Things We Should Have Said &#x1F97A;</h2>
+  <div class="memory-grid">
+    <div class="mem-card"><span class="mem-icon">&#x1F97A;</span>"I was going through something that week. Thanks for not asking. Just being there was enough."</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F496;</span>"Your laugh literally got me through the hardest semester. I never told you that."</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4AA;</span>"You inspired me to try harder. I was embarrassed to admit it."</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F62D;</span>"I don't want this to end. I don't know how to say goodbye to this class."</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F338;</span>"Teacher, you changed how I see the world. I hope you know that."</div>
+    <div class="mem-card"><span class="mem-icon">&#x2764;&#xFE0F;</span>"To everyone: I am so lucky I ended up in this class. Of all the classes in the world, I got this one."</div>
+  </div>
+</div>
+
+<!-- SLIDE 45: SURPRISE #40 THE SUPERLATIVES -->
+<div class="slide" id="s45">
+  <div class="tag">&#x1F947; SURPRISE #40 &#8212; Class Superlatives</div>
+  <h2>If We Had a Yearbook &#x1F4D6;</h2>
+  <div class="memory-grid">
+    <div class="mem-card"><span class="mem-icon">&#x1F929;</span><strong style="color:var(--gold)">Most Likely to Be Famous</strong><br>Raven</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F35C;</span><strong style="color:var(--gold)">Most Likely to Open a Restaurant</strong><br>Yuan</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4AC;</span><strong style="color:var(--gold)">Most Likely to Have the Last Word</strong><br>Dacoco</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4F1;</span><strong style="color:var(--gold)">Most Likely to Be on Their Phone</strong><br>Dave</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F60A;</span><strong style="color:var(--gold)">Most Likely to Light Up a Room</strong><br>Katelyn</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4AA;</span><strong style="color:var(--gold)">Most Likely to Succeed Silently</strong><br>Alfred</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F91D;</span><strong style="color:var(--gold)">Most Likely to Help Everyone</strong><br>Princess</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F634;</span><strong style="color:var(--gold)">Most Likely to Nap Through History</strong><br>Badong</div>
+  </div>
+</div>
+
+<!-- SLIDE 46: SURPRISE #41 IF WALLS COULD TALK -->
+<div class="slide" id="s46">
+  <div class="tag">&#x1F3EB; SURPRISE #41 &#8212; If Walls Could Talk</div>
+  <h2>What Our Classroom Saw &#x1F440;</h2>
+  <div class="letter-box">
+    <em style="color:var(--teal);font-style:normal;font-weight:600;">&#x1F6AA; The door saw:</em> Every late arrival trying to sneak in silently. It never worked.<br><br>
+    <em style="color:var(--teal);font-style:normal;font-weight:600;">&#x1F4CD; The board saw:</em> Notes copied in a hurry. Answers passed with eye contact.<br><br>
+    <em style="color:var(--teal);font-style:normal;font-weight:600;">&#x1F4BA; The chairs saw:</em> Nervous test-takers. Sleepy heads. Friends leaning in to whisper.<br><br>
+    <em style="color:var(--teal);font-style:normal;font-weight:600;">&#x1F4A1; The lights saw:</em> 30 young people trying their best, every single day.<br><br>
+    <strong>And if our classroom could speak, it would say:</strong><br>
+    <em style="color:var(--gold);">"I will miss the noise. I will miss the mess. I will miss every single one of you."</em> &#x1F3EB;&#x2764;&#xFE0F;
+  </div>
+</div>
+
+<!-- SLIDE 47: SURPRISE #42 THE MAP OF US -->
+<div class="slide" id="s47">
+  <div class="tag">&#x1F5FA;&#xFE0F; SURPRISE #42 &#8212; The Map of Us</div>
+  <h2>Where We Each Lived in This Class &#x1F497;</h2>
+  <div class="memory-grid">
+    <div class="mem-card"><span class="mem-icon">&#x1F6AA;</span>The Late Ones who still made it count</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4DA;</span>The Front Row who secretly knew everything</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4F1;</span>The Back Row with the real commentary</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F35C;</span>The Snack Corner, aka Yuan's territory</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F4AC;</span>The Whisper Network that knew all the tea</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F634;</span>The Nap Zone no one officially admitted to</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F31F;</span>The Middle Seat where legends sat quietly</div>
+    <div class="mem-card"><span class="mem-icon">&#x1F49B;</span>Every spot: a memory. Every spot: a home.</div>
+  </div>
+</div>
+
+<!-- SLIDE 48: SURPRISE #43 CANDLE WISHES (SECOND BATCH) -->
+<div class="slide" id="s48">
+  <div class="tag">&#x1F31F; SURPRISE #43 &#8212; Stargazing Together</div>
+  <h2>One Star for Each of Us &#x2728;</h2>
+  <p class="body-text">Somewhere out there, there is a star that has been watching us this whole year. Waiting for us to look up. Waiting for us to say: <strong>thank you for witnessing us.</strong><br><br>
+  Look up tonight. That bright one? That's this class.<br>
+  <em style="color:var(--teal);">Scattered, but never apart.</em><br><br>
+  And wherever we end up &#x2014; different cities, different dreams, different lives &#x2014; we will all be under the same sky.<br><br>
+  <strong style="color:var(--gold);">That's not a goodbye. That's a forever. &#x1F320;</strong></p>
+  <div class="final-emojis">&#x2B50; &#x1F31F; &#x2728; &#x1F320; &#x1F30C;</div>
+</div>
+
+<!-- SLIDE 49: SURPRISE #44 THINGS THAT LAST FOREVER -->
+<div class="slide" id="s49">
+  <div class="tag">&#x267E;&#xFE0F; SURPRISE #44 &#8212; Things That Last Forever</div>
+  <h2>What Time Can&#39;t Take Away &#x1F4AB;</h2>
+  <div class="promise-wrap" id="foreverWrap">
+    <div class="promise-item"><span class="promise-check">&#x1F49B;</span><span>The way this class laughed. <strong>That sound is permanent.</strong></span></div>
+    <div class="promise-item"><span class="promise-check">&#x1F4DA;</span><span>Everything our teacher gave us. It lives in us now.</span></div>
+    <div class="promise-item"><span class="promise-check">&#x1F35C;</span><span>Yuan's generosity. A reminder that kindness feeds people.</span></div>
+    <div class="promise-item"><span class="promise-check">&#x2764;&#xFE0F;</span><span>The feeling of belonging to something bigger than yourself.</span></div>
+    <div class="promise-item"><span class="promise-check">&#x1F393;</span><span>Who we became inside this classroom. <strong>That version of us is real forever.</strong></span></div>
+    <div class="promise-item"><span class="promise-check">&#x1F31F;</span><span>The knowledge that somewhere out there, <em>there are people who were your people</em>.</span></div>
+  </div>
+</div>
+
+<!-- SLIDE 50: SURPRISE #45 THE LETTER FROM THE FUTURE -->
+<div class="slide" id="s50">
+  <div class="tag">&#x1F52E; SURPRISE #45 &#8212; A Letter from 10 Years From Now</div>
+  <h2>From Your Future Self &#x1F4AB;</h2>
+  <div class="personal-letter-box" style="display:block;">
+    <span class="salutation">To you, exactly as you are today,</span>
+    Ten years from now, you will be in a completely different life.<br>
+    Different city maybe. Different job. Different version of yourself.<br><br>
+    And one random Tuesday, something small will remind you of this class.<br>
+    A smell, a song, someone who laughs like Jimwel &#x2014; and you will feel it all rush back.<br><br>
+    <strong style="color:var(--gold);">You will want to go back. Just for one day.</strong><br><br>
+    You will want to sit in that room again. Hear that chaos again. Be that age again, in that class, with those people.<br><br>
+    So future-you is writing to present-you:<br><br>
+    <em style="color:var(--teal);">Don't rush past this moment. Breathe it in. Let yourself feel it fully.<br>
+    This is the good part. This right here. This is the part you'll miss the most.</em><br><br>
+    <strong>With love from the years ahead, &#x1F49B;</strong>
+  </div>
+</div>
+
+<!-- SLIDE 51: SURPRISE #46 WAX SEAL MOMENT -->
+<div class="slide" id="s51">
+  <div class="tag">&#x1F48C; SURPRISE #46 &#8212; Seal It Forever</div>
+  <h2>Break the Seal When You&#39;re Ready &#x1F97A;</h2>
+  <p class="body-text" style="font-size:.8rem;opacity:.55;">This seal holds every memory, every laugh, every tear. Tap it when you're ready to carry it with you.</p>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;">
+    <div class="wax-seal" id="waxSeal" onclick="breakSeal()">&#x1F48C;</div>
+    <div id="sealContent" style="display:none;width:100%;">
+      <div class="letter-box" style="text-align:center;line-height:2;">
+        &#x2728; <strong>SEALED INSIDE:</strong> &#x2728;<br><br>
+        Every single thing that made this class a class.<br>
+        Every borrowed pen. Every shared snack.<br>
+        Every panic before exams. Every relief after.<br>
+        Every inside joke. Every eye roll. Every hug.<br><br>
+        <strong style="color:var(--gold);font-size:1.1em;">It&#39;s yours now. Carry it always.</strong><br><br>
+        &#x1F338; &#x1F49B; &#x2764;&#xFE0F; &#x1F49C; &#x1F499; &#x1F49A; &#x1F33A;
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 52: SURPRISE #47 NEVER FORGET -->
+<div class="slide" id="s52">
+  <div class="tag">&#x1F4F7; SURPRISE #47 &#8212; Never Forget</div>
+  <h2>Take a Mental Photo &#x1F4F8;</h2>
+  <p class="body-text">Close your eyes for just a second.<br><br>
+  Picture the room. The faces. The noise. The chaos.<br>
+  Picture your teacher at the front, believing in all of you.<br>
+  Picture Yuan with food. Picture Dacoco's expression.<br>
+  Picture the people who became your people.<br><br>
+  <strong style="color:var(--gold);">Got it?</strong><br><br>
+  <em style="color:var(--teal);">That picture &#x2014; the one in your mind right now &#x2014; nobody can delete it. Nobody can take it. It lives in you. Forever.</em></p>
+  <div class="big-heart">&#x1F4F8;</div>
+</div>
+
+<!-- SLIDE 53: SURPRISE #48 THE ROLL CALL ONE LAST TIME -->
+<div class="slide" id="s53">
+  <div class="tag">&#x1F4CB; SURPRISE #48 &#8212; One Last Roll Call</div>
+  <h2>Say Present One More Time &#x1F64B;</h2>
+  <p class="body-text" style="font-size:.82rem;opacity:.6;margin-bottom:4px;">Tap each name. They were here. They mattered.</p>
+  <div class="name-list" id="finalRollCall"></div>
+  <div id="rollCallMsg" style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:.9rem;color:var(--gold);min-height:24px;margin-top:8px;"></div>
+</div>
+
+<!-- SLIDE 54: SURPRISE #49 THE LAST WISH -->
+<div class="slide" id="s54">
+  <div class="tag">&#x1F4AB; SURPRISE #49 &#8212; One Last Wish</div>
+  <h2>If You Could Send One Thing With Each Classmate... &#x1F49B;</h2>
+  <div class="letter-box" style="text-align:center;line-height:2.1;">
+    For <strong>Jaspher, Katelyn, Alfred</strong> &#x2014; courage for every new beginning.<br>
+    For <strong>Raven, Princess, Apple</strong> &#x2014; confidence to trust how amazing you are.<br>
+    For <strong>Jimwel, David, Zach</strong> &#x2014; a laugh track that follows you everywhere.<br>
+    For <strong>Yuan</strong> &#x2014; the knowledge that your generosity changed lives.<br>
+    For <strong>Dacoco</strong> &#x2014; a world that finally lives up to your standards. &#x1F605;<br>
+    For <strong>Jose, Rica, Mogan, Francisco, Janice</strong> &#x2014; every dream, delivered.<br>
+    For <strong>Patrick, Fami, Chua, Kendra</strong> &#x2014; friendships that last lifetimes.<br>
+    For <strong>Torejas, Tadique, Sotto, Rodrigueza</strong> &#x2014; paths that lead somewhere beautiful.<br>
+    For <strong>Dionisio, Badong, Dave, Salvador</strong> &#x2014; rest, success, and everything in between.<br><br>
+    <em style="color:var(--teal);">For all of us: a reunion. Someday. Somewhere. &#x1F320;</em>
+  </div>
+</div>
+
+<!-- SLIDE 55: SURPRISE #50 THE FINAL COUNTDOWN TO FOREVER -->
+<div class="slide" id="s55">
+  <div class="tag">&#x1F4AF; SURPRISE #50 &#8212; The Last One</div>
+  <div class="surprise-text" style="font-size:clamp(1.1rem,5vw,2rem);">THIS IS SURPRISE #50 &#x1F386;</div>
+  <p class="body-text">We made it to the end. All 50 surprises. All the tears, all the laughs, all the memories relived.<br><br>
+  And if you cried even once during this &#x2014;<br>
+  <strong style="color:var(--gold);">that&#39;s proof of how real this was.</strong><br><br>
+  You don&#39;t cry over things that don&#39;t matter.<br>
+  You cry over things that <em style="color:var(--teal);">changed you.</em><br><br>
+  This class changed you.<br><strong>Own that. Carry it. Be proud of it.</strong><br><br>
+  Now go &#x2014; and be absolutely <strong style="color:var(--gold);">extraordinary.</strong> &#x1F31F;&#x1F338;&#x1F393;</p>
+  <div class="final-emojis">&#x1F386; &#x1F49B; &#x2728; &#x1F338; &#x1F393;</div>
+</div>
+<div class="slide" id="s26">
+  <div class="tag">&#x1F305; The Final Page</div>
+  <h1 style="font-size:clamp(1.4rem,5vw,2.2rem)">Until We Meet Again...</h1>
+  <p class="body-text">
+    To our <strong>Teacher</strong>: may every class you teach bloom because of the seeds you planted in us.<br><br>
+    To <strong>Yuan</strong>: thank you for the food, always. &#x1F35C;<br>
+    To <strong>Dacoco</strong>: your buraot energy kept us entertained. &#x1F602;<br>
+    To <strong>every single one of us</strong>: may your paths be bright, your dreams be loud, and your hearts stay kind.<br><br>
+    We were a class. We became a family.<br>
+    <em>And families never really say goodbye.</em>
+  </p>
+  <div class="final-emojis">&#x1F54A;&#xFE0F; &#x2728; &#x1F338; &#x1F49B; &#x1F393;</div>
+  <p style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--gold)">With all the love in the world &#x1F48C;</p>
+</div>
+
+<!-- BOTTOM UI -->
+<div id="progressWrap"><div id="progressBar"></div></div>
+<div id="slideCounter"></div>
+<div id="dots"></div>
+<button id="nextBtn">Next &#8594;</button>
+
+</div><!-- wrapper -->
+</div><!-- page -->
+
+<script>
+// ── STARS ──────────────────────────────────────────────────────
+var canvas=document.getElementById('stars'),ctx=canvas.getContext('2d'),stars=[];
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+for(var i=0;i<140;i++) stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+.3,a:Math.random(),da:(Math.random()-.5)*.012});
+function drawStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(function(s){s.a=Math.max(.05,Math.min(1,s.a+s.da));if(s.a<=.05||s.a>=1)s.da*=-1;ctx.beginPath();ctx.arc(s.x*canvas.width,s.y*canvas.height,s.r,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+s.a+')';ctx.fill();});requestAnimationFrame(drawStars);}
+drawStars();
+
+// ── SLIDES ─────────────────────────────────────────────────────
+var slides=document.querySelectorAll('.slide'),
+    nextBtn=document.getElementById('nextBtn'),
+    dotsWrap=document.getElementById('dots'),
+    progressBar=document.getElementById('progressBar'),
+    slideCounter=document.getElementById('slideCounter'),
+    current=0,total=slides.length;
+
+for(var i=0;i<total;i++){var d=document.createElement('div');d.className='dot'+(i===0?' done':'');dotsWrap.appendChild(d);}
+
+function updateUI(){
+  document.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('done',i<=current);});
+  progressBar.style.width=((current/(total-1))*100)+'%';
+  slideCounter.textContent=(current+1)+' / '+total;
+}
+
+nextBtn.addEventListener('click',function(){
+  if(current>=total-1)return;
+  slides[current].classList.remove('active');
+  slides[current].classList.add('exit');
+  var old=current; current++;
+  setTimeout(function(){slides[old].classList.remove('exit');},400);
+  slides[current].classList.add('active');
+  updateUI();
+  window.scrollTo({top:0,behavior:'smooth'});
+  nextBtn.classList.add('pulse');
+  setTimeout(function(){nextBtn.classList.remove('pulse');},500);
+  spawnSparkles(); launchFloater();
+  if(current===total-1) nextBtn.innerHTML='&#x1F338; The End';
+  onEnter(current);
+});
+
+function onEnter(idx){
+  if(idx===2) startCountdown();
+  if(idx===5) startTypewriter();
+  if(idx===6) addPolaroids();
+  if(idx===7) populateNames();
+  if(idx===8){launchFireworks();launchConfetti(100);}
+  if(idx===10) buildWheel();
+  if(idx===11) buildTruths();
+  if(idx===12) buildBingo();
+  if(idx===14) buildBalloons();
+  if(idx===15) buildPuzzle();
+  if(idx===19) buildVoiceNotes();
+  if(idx===20) buildGwall();
+  if(idx===21) buildStarWishes();
+  if(idx===22) buildPromises();
+  if(idx===23) resetHeartbeat();
+  if(idx===25){launchConfetti(80);launchFireworks();}
+  if(idx===27) buildSnapshotBook();
+  if(idx===28) buildMatchGame(false);
+  if(idx===29) buildFTB();
+  if(idx===31) buildQuiz();
+  if(idx===32) buildScramble();
+  if(idx===33) setupCatchGame();
+  if(idx===34) buildAcrostic();
+  if(idx===35) resetMissing();
+  if(idx===36) buildFlowers();
+  if(idx===37) buildSentenceBuilder();
+  if(idx===38) resetPledge();
+  if(idx===39) buildCandles();
+  if(idx===40) buildStickerBook();
+  if(idx===48){launchConfetti(60);spawnFloaters(10);}
+  if(idx===49) buildForeverList();
+  if(idx===51) resetWaxSeal();
+  if(idx===53) buildFinalRollCall();
+  if(idx===54){launchConfetti(120);launchFireworks();setTimeout(launchFireworks,500);setTimeout(launchFireworks,1000);spawnFloaters(20);}
+  if(idx===55){document.getElementById('finalGlow').classList.add('on');launchConfetti(100);spawnFloaters(16);launchFireworks();setTimeout(launchFireworks,800);}
+}
+
+// ── COUNTDOWN ──────────────────────────────────────────────────
+function startCountdown(){
+  var n=3,el=document.getElementById('countNum'),msg=document.getElementById('countMsg');
+  el.textContent=n; launchConfetti(20);
+  var iv=setInterval(function(){
+    n--;
+    if(n>0){el.style.animation='none';void el.offsetWidth;el.style.animation='countPop .4s cubic-bezier(.34,1.56,.64,1)';el.textContent=n;launchConfetti(20);}
+    else{clearInterval(iv);el.innerHTML='&#x1F389;';msg.style.opacity='1';launchConfetti(80);launchFireworks();}
+  },900);
+}
+
+// ── TYPEWRITER ─────────────────────────────────────────────────
+var twMessages=[
+  'This class changed us for the better.',
+  'Yuan... thank you for never letting us go hungry. &#x1F35C;',
+  'Dacoco, being buraot is also a talent. &#x1F605;',
+  'Teacher, you were our second family.',
+  'We will miss this chaos more than we admit.',
+  'Jaspher, Katelyn, Alfred &#8212; stay amazing.',
+  'Raven, Princess, Apple &#8212; the world is lucky to have you.',
+  'Jimwel, David, Zach &#8212; go make us proud.',
+  'Jose, Rica, Mogan, Francisco, Janice &#8212; shine bright.',
+  'Patrick, Fami, Chua, Kendra &#8212; we love you.',
+  'Torejas, Tadique, Sotto, Rodrigueza &#8212; never change.',
+  'Dionisio, Badong, Dave, Salvador &#8212; legends forever.',
+  'We were not just classmates. We were each other\'s story.'
+];
+var twIdx=0,twCharIdx=0,twTimeout=null;
+function startTypewriter(){
+  twIdx=0;twCharIdx=0;
+  document.getElementById('twText').textContent='';
+  typeChar();
+}
+function typeChar(){
+  if(twIdx>=twMessages.length)return;
+  var msg=twMessages[twIdx];
+  if(twCharIdx<=msg.length){
+    document.getElementById('twText').innerHTML=msg.substring(0,twCharIdx);
+    twCharIdx++;
+    twTimeout=setTimeout(typeChar,38);
+  } else {
+    twTimeout=setTimeout(function(){
+      twIdx++;twCharIdx=0;
+      document.getElementById('twText').textContent='';
+      typeChar();
+    },1800);
+  }
+}
+
+// ── NAMES ──────────────────────────────────────────────────────
+function populateNames(){
+  var names=['Me','Jaspher','Katelyn','Rodrigueza','Sotto','Alfred','Raven','Dionisio','Patrick','Jimwel','Dacoco','Fami','David','Torejas','Tadique','Jose','Rica','Mogan','Zach','Francisco','Janice','Raven','Apple','Chua','Kendra','Princess','Dave','Salvador','Badong','Yuan'];
+  var wrap=document.getElementById('nameList');
+  if(wrap.children.length)return;
+  names.forEach(function(n,i){var el=document.createElement('div');el.className='name-pill';el.textContent='\u2726 '+n;el.style.animationDelay=(i*.05)+'s';wrap.appendChild(el);});
+}
+
+// ── ENVELOPE ───────────────────────────────────────────────────
+function revealSecret(){
+  var env=document.getElementById('envelope'),msg=document.getElementById('secretMsg');
+  env.style.transform='scale(0) rotate(20deg)';env.style.opacity='0';
+  setTimeout(function(){env.style.display='none';msg.style.display='block';launchConfetti(60);launchFireworks();},350);
+}
+
+// ── SPIN WHEEL ─────────────────────────────────────────────────
+var wheelNames=['Jaspher','Katelyn','Alfred','Raven','Jimwel','David','Zach','Princess','Apple','Badong','Yuan','Dacoco','Jose','Rica','Patrick'];
+var wheelColors=['#e87070','#e8b96f','#5ec4b6','#b08ee0','#7ec8e3','#f9a8d4','#86efac','#fcd34d','#a5f3fc','#d8b4fe','#fb923c','#34d399','#f472b6','#60a5fa','#facc15'];
+var wheelAngle=0,wheelSpinning=false,wheelBuilt=false;
+function buildWheel(){
+  if(wheelBuilt)return; wheelBuilt=true;
+  drawWheel(wheelAngle);
+}
+function drawWheel(angle){
+  var wc=document.getElementById('wheelCanvas'),wctx=wc.getContext('2d');
+  var cx=130,cy=130,r=118,n=wheelNames.length;
+  wctx.clearRect(0,0,260,260);
+  for(var i=0;i<n;i++){
+    var start=angle+(i/n)*Math.PI*2,end=angle+((i+1)/n)*Math.PI*2;
+    wctx.beginPath();wctx.moveTo(cx,cy);wctx.arc(cx,cy,r,start,end);wctx.closePath();
+    wctx.fillStyle=wheelColors[i%wheelColors.length];wctx.fill();
+    wctx.strokeStyle='rgba(255,255,255,.15)';wctx.lineWidth=1;wctx.stroke();
+    wctx.save();wctx.translate(cx,cy);wctx.rotate(angle+(i+.5)/n*Math.PI*2);
+    wctx.textAlign='right';wctx.fillStyle='#1a0a2e';wctx.font='bold 10px DM Sans,sans-serif';
+    wctx.fillText(wheelNames[i],r-6,4);wctx.restore();
+  }
+  // pointer
+  wctx.beginPath();wctx.moveTo(cx+r+8,cy);wctx.lineTo(cx+r-4,cy-7);wctx.lineTo(cx+r-4,cy+7);wctx.closePath();
+  wctx.fillStyle='#e8b96f';wctx.fill();
+}
+function spinWheel(){
+  if(wheelSpinning)return; wheelSpinning=true;
+  document.getElementById('spinResult').style.opacity='0';
+  var totalSpin=Math.PI*2*(5+Math.random()*8),duration=3000,start=null,startAngle=wheelAngle;
+  function animate(ts){
+    if(!start)start=ts;
+    var p=Math.min((ts-start)/duration,1),ease=1-Math.pow(1-p,4);
+    wheelAngle=startAngle+totalSpin*ease;
+    drawWheel(wheelAngle);
+    if(p<1){requestAnimationFrame(animate);}
+    else{
+      wheelSpinning=false;
+      var n=wheelNames.length,norm=(((-wheelAngle%(Math.PI*2))+Math.PI*2)%(Math.PI*2));
+      var idx=Math.floor((norm/(Math.PI*2))*n)%n;
+      var res=document.getElementById('spinResult');
+      res.textContent='\uD83C\uDF89 '+wheelNames[idx]+' gets the spotlight!';
+      res.style.opacity='1';
+      launchConfetti(40);launchFireworks();
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+// ── TRUTH BOMBS ────────────────────────────────────────────────
+var truths=[
+  'At least ONE person in this class has never returned a borrowed pen. You know who you are.',
+  'Dacoco complained about something today. Nothing new.',
+  'Yuan brought food and somehow it was gone before everyone even sat down. &#x1F35C;',
+  'Someone in this class copied homework at least once. Probably more than once.',
+  'The group chat went silent exactly when someone asked "who did the assignment?"',
+  'At least 3 people in this class slept through an entire discussion and still passed.',
+  'Someone rehearsed "present" before attendance even got to their name.',
+  'There was always that one person who asked what page we were on. Every. Single. Day.',
+  'Someone always finished the test first and made everyone else panic.',
+  'We said "last day na to" about 7 times. It was never the last day.',
+  'Raven already has a speech ready for when they become famous. It is a good speech.',
+  'Badong\'s nap game is so strong it should be a subject.',
+];
+var truthIdx=0;
+function buildTruths(){truthIdx=0;document.getElementById('truthCard').innerHTML='Press the button for a truth bomb! &#x1F4A5;';}
+function nextTruth(){
+  var card=document.getElementById('truthCard');
+  card.style.animation='none';void card.offsetWidth;card.style.animation='popIn .4s ease backwards';
+  card.innerHTML=truths[truthIdx%truths.length]; truthIdx++;
+  launchConfetti(15);
+}
+
+// ── BINGO ──────────────────────────────────────────────────────
+var bingoCells=[
+  {icon:'&#x1F634;',text:'Slept in class'},
+  {icon:'&#x1F4F1;',text:'Phone during lesson'},
+  {icon:'&#x1F35C;',text:'Ate Yuan\'s food'},
+  {icon:'&#x1F4DD;',text:'Copied homework'},
+  {icon:'&#x1F62C;',text:'Complained like Dacoco'},
+  {icon:'&#x1F3C3;',text:'Ran to seat last sec'},
+  {icon:'&#x1F92B;',text:'Lied about homework'},
+  {icon:'&#x1F4DA;',text:'Forgot to study'},
+  {icon:'&#x1F601;',text:'Laughed at wrong time'},
+];
+var bingoMarked=0;
+function buildBingo(){
+  var grid=document.getElementById('bingoGrid');
+  if(grid.children.length)return;
+  bingoMarked=0;
+  bingoCells.forEach(function(c,i){
+    var el=document.createElement('div');el.className='bingo-cell';
+    el.innerHTML='<span class="picon">'+c.icon+'</span>'+c.text;
+    el.addEventListener('click',function(){
+      if(el.classList.contains('marked'))return;
+      el.classList.add('marked'); bingoMarked++;
+      launchConfetti(12);spawnSparkles();
+      var msg=document.getElementById('bingoMsg');
+      if(bingoMarked===9){msg.textContent='&#x1F389; FULL HOUSE! You are 100% part of this class!';launchFireworks();}
+      else if(bingoMarked>=5){msg.textContent='&#x1F60A; '+bingoMarked+'/9 &#8212; Real one!';}
+      else{msg.textContent=bingoMarked+'/9 &#8212; Keep tapping!';}
+    });
+    grid.appendChild(el);
+  });
+}
+
+// ── BALLOONS ───────────────────────────────────────────────────
+var wishes=[
+  '\uD83C\uDF08 May your future be as colorful as this class!',
+  '\uD83D\uDCAB Jaspher, Katelyn, Alfred \u2014 shine bright always!',
+  '\uD83D\uDC9B Raven & Princess \u2014 you deserve the world!',
+  '\uD83C\uDF93 Jimwel, David, Zach \u2014 go crush your dreams!',
+  '\uD83D\uDC9C Apple, Kendra, Rica \u2014 stay sweet forever!',
+  '\uD83D\uDD25 Badong, Dave, Salvador \u2014 legends of the class!',
+  '\uD83C\uDF1F Jose, Francisco, Janice \u2014 the world is yours!',
+  '\u2764\uFE0F Fami, Chua, Tadique \u2014 never stop smiling!',
+  '\uD83E\uDD1D Patrick, Mogan, Torejas \u2014 stay as one!',
+  '\uD83C\uDF38 Dionisio, Sotto, Rodrigueza \u2014 we miss you already!',
+  '\uD83C\uDF5C Yuan \u2014 thank you for feeding this whole class!',
+  '\uD83D\uDE02 Dacoco \u2014 your buraot era was iconic!'
+];
+function buildBalloons(){
+  var wrap=document.getElementById('balloonWrap');
+  if(wrap.children.length)return;
+  wishes.forEach(function(w,i){
+    var b=document.createElement('div');
+    b.style.cssText='font-size:2.4rem;cursor:pointer;transition:transform .2s;user-select:none;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) backwards;';
+    b.style.animationDelay=(i*.07)+'s';
+    b.textContent='\uD83C\uDF88';
+    b.setAttribute('data-wish',w);
+    b.addEventListener('click',function(){
+      var txt=document.getElementById('wishText');
+      txt.style.opacity='0';
+      setTimeout(function(){txt.innerHTML=b.getAttribute('data-wish');txt.style.opacity='1';},250);
+      b.style.transform='scale(1.4)';setTimeout(function(){b.style.transform='scale(1)';},300);
+      launchConfetti(25);
+    });
+    wrap.appendChild(b);
+  });
+}
+
+// ── PUZZLE ─────────────────────────────────────────────────────
+var puzzlePieces=[
+  {icon:'&#x1F4DA;',text:'Teacher stayed late for us'},
+  {icon:'&#x1F602;',text:'We laughed every single day'},
+  {icon:'&#x1F35C;',text:'Yuan kept us fed and happy'},
+  {icon:'&#x1F62C;',text:'Dacoco was always buraot lol'},
+  {icon:'&#x1F91D;',text:'We had each other\'s backs'},
+  {icon:'&#x1F3AF;',text:'We aimed high together'},
+  {icon:'&#x1F31F;',text:'Every one of us shined'},
+  {icon:'&#x1F48C;',text:'This class was pure love'},
+  {icon:'&#x1F393;',text:'We grew up. Together.'},
+];
+function buildPuzzle(){
+  var grid=document.getElementById('puzzleGrid');
+  if(grid.children.length)return;
+  puzzlePieces.forEach(function(p,i){
+    var el=document.createElement('div');el.className='puzzle-piece';
+    el.innerHTML='<span class="picon">&#x1F513;</span>Tap to reveal';
+    el.addEventListener('click',function(){
+      if(el.classList.contains('revealed'))return;
+      el.classList.add('revealed');
+      el.innerHTML='<span class="picon">'+p.icon+'</span>'+p.text;
+      launchConfetti(18);spawnSparkles();
+    });
+    grid.appendChild(el);
+  });
+}
+
+// ── POLAROIDS ──────────────────────────────────────────────────
+function addPolaroids(){
+  document.querySelectorAll('.polaroid').forEach(function(p){
+    p.addEventListener('click',function(){launchConfetti(30);spawnSparkles();});
+  });
+}
+
+// ── CONFETTI ───────────────────────────────────────────────────
+function launchConfetti(n){
+  var cols=['#e8b96f','#e87070','#5ec4b6','#b08ee0','#7ec8e3','#f9e4b7','#86efac','#f9a8d4'];
+  for(var i=0;i<n;i++){
+    var b=document.createElement('div');b.className='confetti-bit';
+    b.style.left=Math.random()*100+'vw';b.style.top='-10px';
+    b.style.background=cols[Math.floor(Math.random()*cols.length)];
+    b.style.setProperty('--cd',(Math.random()*2+2)+'s');
+    b.style.transform='rotate('+Math.random()*360+'deg)';
+    document.body.appendChild(b);
+    setTimeout(function(x){x.remove();},4200,b);
+  }
+}
+
+// ── FIREWORKS ──────────────────────────────────────────────────
+function launchFireworks(){
+  var cols=['#e8b96f','#e87070','#5ec4b6','#b08ee0','#fff','#86efac'];
+  for(var burst=0;burst<6;burst++){
+    (function(b){setTimeout(function(){
+      var cx=(10+Math.random()*80)+'vw',cy=(8+Math.random()*55)+'vh';
+      for(var d=0;d<20;d++){
+        var dot=document.createElement('div');dot.className='fw-dot';
+        dot.style.left=cx;dot.style.top=cy;
+        dot.style.background=cols[Math.floor(Math.random()*cols.length)];
+        var ang=(d/20)*Math.PI*2,dist=70+Math.random()*80;
+        dot.style.setProperty('--fx',Math.cos(ang)*dist+'px');
+        dot.style.setProperty('--fy',Math.sin(ang)*dist+'px');
+        dot.style.setProperty('--ft',(0.55+Math.random()*0.5)+'s');
+        document.body.appendChild(dot);
+        setTimeout(function(x){x.remove();},1300,dot);
+      }
+    },b*280);})(burst);
+  }
+}
+
+// ── SPARKLES ───────────────────────────────────────────────────
+function spawnSparkles(){
+  var em=['\u2728','\u2B50','\uD83D\uDCAB','\uD83C\uDF1F','\uD83D\uDC9B','\uD83D\uDC9C','\uD83D\uDC9A'];
+  var wrap=document.getElementById('wrapper');
+  for(var i=0;i<6;i++){
+    var sp=document.createElement('div');sp.className='sparkle';
+    sp.textContent=em[Math.floor(Math.random()*em.length)];
+    sp.style.left=(15+Math.random()*70)+'%';sp.style.top=(15+Math.random()*70)+'%';
+    sp.style.setProperty('--sx',(Math.random()*80-40)+'px');sp.style.setProperty('--sy',(-25-Math.random()*50)+'px');
+    wrap.appendChild(sp);setTimeout(function(el){el.remove();},1100,sp);
+  }
+}
+
+// ── FLOATERS ───────────────────────────────────────────────────
+var fem=['\uD83D\uDC9B','\uD83D\uDC9C','\uD83D\uDC99','\uD83C\uDF38','\u2728','\uD83C\uDF93','\uD83D\uDCDA','\uD83C\uDF1F','\uD83D\uDC8C','\uD83C\uDF8A','\uD83C\uDF5C','\uD83D\uDC9A'];
+function launchFloater(){spawnFloaters(2);}
+function spawnFloaters(n){
+  for(var i=0;i<n;i++){
+    (function(ii){setTimeout(function(){
+      var el=document.createElement('div');el.className='floater';
+      el.textContent=fem[Math.floor(Math.random()*fem.length)];
+      el.style.left=Math.random()*88+'vw';el.style.top='92vh';
+      el.style.setProperty('--dur',(4+Math.random()*4)+'s');
+      document.body.appendChild(el);setTimeout(function(x){x.remove();},9000,el);
+    },ii*180);})(i);
+  }
+}
+
+// ── OPEN PERSONAL LETTER ───────────────────────────────────────
+function openPersonalLetter(){
+  var sl=document.getElementById('sealedLetter'),content=document.getElementById('personalLetterContent');
+  sl.style.animation='slideOut .35s ease-in forwards';
+  setTimeout(function(){
+    sl.style.display='none';
+    content.style.display='block';
+    launchConfetti(50);launchFireworks();spawnSparkles();
+    // rain emoji hearts
+    for(var i=0;i<10;i++){
+      (function(ii){setTimeout(function(){
+        var re=document.createElement('div');re.className='rain-emoji';
+        re.textContent=['&#x1F49B;','&#x1F49C;','&#x1F499;','&#x2764;&#xFE0F;','&#x1F48C;'][Math.floor(Math.random()*5)];
+        re.innerHTML=re.textContent;
+        re.style.left=Math.random()*95+'vw';
+        re.style.setProperty('--rd',(2+Math.random()*3)+'s');
+        document.body.appendChild(re);
+        setTimeout(function(x){x.remove();},5000,re);
+      },ii*180);})(i);
+    }
+  },300);
+}
+
+// ── VOICE NOTES ────────────────────────────────────────────────
+var voiceNotes=[
+  {avatar:'&#x1F9D1;',name:'Your classmate',msg:'Click to hear what they wanted to say',reveal:'I never told you, but watching you try so hard every day made me try harder too. You inspired me more than you know.'},
+  {avatar:'&#x1F9D1;&#x200D;&#x1F3EB;',name:'Your teacher',msg:'A message saved just for you',reveal:'I saw every effort you made, even the ones you thought nobody noticed. You have no idea how proud I am of who you\'re becoming.'},
+  {avatar:'&#x1F91D;',name:'The whole class',msg:'Something we all agreed on',reveal:'We are all going to miss each other so much it physically hurts. This class was something special. We knew it even while it was happening.'},
+  {avatar:'&#x1F31F;',name:'Your future self',msg:'A message from who you\'ll be',reveal:'You made it. You were scared and you made it anyway. That\'s the whole story. That\'s always been the whole story. Be proud of yourself.'},
+];
+function buildVoiceNotes(){
+  var wrap=document.getElementById('voiceNoteWrap');
+  if(wrap.children.length)return;
+  voiceNotes.forEach(function(vn,i){
+    var card=document.createElement('div');card.className='voice-card';
+    card.style.animationDelay=(i*.08)+'s';
+    card.innerHTML='<div class="voice-avatar">'+vn.avatar+'</div>'
+      +'<div class="voice-info"><div class="voice-name">'+vn.name+'</div><div class="voice-msg">'+vn.msg+'</div></div>'
+      +'<div class="voice-bars"><div class="vb"></div><div class="vb"></div><div class="vb"></div><div class="vb"></div><div class="vb"></div><div class="vb"></div></div>';
+    card.addEventListener('click',function(){
+      if(card.dataset.opened) return;
+      card.dataset.opened='1';
+      var reveal=document.createElement('div');reveal.className='voice-text-reveal';
+      reveal.style.animation='popIn .5s cubic-bezier(.34,1.56,.64,1) backwards';
+      reveal.textContent=vn.reveal;
+      card.style.borderRadius='12px';
+      card.insertAdjacentElement('afterend',reveal);
+      launchConfetti(20);spawnSparkles();
+    });
+    wrap.appendChild(card);
+  });
+}
+
+// ── GRATITUDE WALL ─────────────────────────────────────────────
+var gwallItems=[
+  {icon:'&#x1F602;',title:'Laughter',text:'The kind that made your stomach hurt'},
+  {icon:'&#x1F91D;',title:'Belonging',text:'Knowing someone had your back'},
+  {icon:'&#x1F4AA;',title:'Resilience',text:'We survived every deadline'},
+  {icon:'&#x1F9E0;',title:'Growth',text:'We are smarter now. For real.'},
+  {icon:'&#x1F48C;',title:'Friendship',text:'Even the unlikely ones'},
+  {icon:'&#x1F4DA;',title:'Knowledge',text:'Thanks to an amazing teacher'},
+  {icon:'&#x1F35C;',title:'Yuan\'s Food',text:'The real MVP always'},
+  {icon:'&#x2764;&#xFE0F;',title:'Love',text:'The kind you don\'t expect in school'},
+];
+var gwallLit=0;
+function buildGwall(){
+  var grid=document.getElementById('gwall');
+  if(grid.children.length)return;
+  gwallLit=0;
+  gwallItems.forEach(function(g,i){
+    var c=document.createElement('div');c.className='gwall-card';
+    c.style.animationDelay=(i*.06)+'s';
+    c.innerHTML='<span class="gicon">'+g.icon+'</span><strong>'+g.title+'</strong>'+g.text;
+    c.style.animation='popIn .5s cubic-bezier(.34,1.56,.64,1) backwards';
+    c.addEventListener('click',function(){
+      if(c.classList.contains('lit'))return;
+      c.classList.add('lit');gwallLit++;
+      launchConfetti(15);spawnSparkles();
+      var msg=document.getElementById('gwallMsg');
+      if(gwallLit===gwallItems.length){
+        msg.textContent='&#x1F31F; Every single one. This class had it all.';
+        launchFireworks();
+      } else {
+        msg.textContent=gwallLit+' / '+gwallItems.length+' gifts unlocked &#x1F49B;';
+      }
+    });
+    grid.appendChild(c);
+  });
+}
+
+// ── STAR WISHES ────────────────────────────────────────────────
+var starWishes=[
+  'May you always find your way back to yourself.',
+  'May your hardest days become your best stories.',
+  'May someone always be there to share a meal with you.',
+  'May you always remember the feeling of this class.',
+  'May your dreams be louder than your doubts.',
+  'May you keep laughing as loud as you did in this room.',
+  'May you find friends everywhere who feel like family.',
+  'May every goodbye lead to a better hello.',
+  'May you carry this chapter in your heart forever.',
+  'May you always know: you are more than enough.',
+  'May the world be kind to you, always.',
+  'May we meet again, in better days.',
+];
+function buildStarWishes(){
+  var wrap=document.getElementById('starsWishWrap');
+  if(wrap.children.length)return;
+  starWishes.forEach(function(w,i){
+    var s=document.createElement('div');s.className='star-wish-btn';
+    s.textContent='&#x2B50;';s.innerHTML='&#x2B50;';
+    s.style.animationDelay=(i*.04)+'s';
+    s.style.animation='popIn .5s cubic-bezier(.34,1.56,.64,1) backwards';
+    s.style.animationDelay=(i*.04)+'s';
+    s.setAttribute('data-wish',w);
+    s.addEventListener('click',function(){
+      var txt=document.getElementById('starWishText');
+      txt.style.opacity='0';
+      setTimeout(function(){txt.textContent=w;txt.style.opacity='1';},200);
+      s.textContent='&#x1F31F;';s.innerHTML='&#x1F31F;';
+      // fly stars
+      for(var ii=0;ii<5;ii++){
+        var ws=document.createElement('div');ws.className='wish-star';
+        ws.innerHTML='&#x2728;';
+        ws.style.left=(20+Math.random()*60)+'vw';ws.style.top=(30+Math.random()*40)+'vh';
+        ws.style.setProperty('--wsx',(Math.random()*120-60)+'px');
+        ws.style.setProperty('--wsy',(-80-Math.random()*100)+'px');
+        document.body.appendChild(ws);
+        setTimeout(function(el){el.remove();},2800,ws);
+      }
+      launchConfetti(20);
+    });
+    wrap.appendChild(s);
+  });
+}
+
+// ── PROMISES ───────────────────────────────────────────────────
+var promises=[
+  'I promise to remember your name, always.',
+  'I promise to reach out when I miss this class.',
+  'I promise to carry the lessons from this room.',
+  'I promise to be proud of how far we came.',
+  'I promise to keep laughing as hard as we did.',
+  'I promise: if we meet again, I\'ll stop and say hi.',
+];
+function buildPromises(){
+  var wrap=document.getElementById('promiseWrap');
+  if(wrap.children.length)return;
+  promises.forEach(function(p,i){
+    var item=document.createElement('div');item.className='promise-item';
+    item.style.animation='popIn .5s cubic-bezier(.34,1.56,.64,1) backwards';
+    item.style.animationDelay=(i*.08)+'s';
+    item.innerHTML='<span class="promise-check">&#x1F90D;</span><span>'+p+'</span>';
+    item.addEventListener('click',function(){
+      if(item.classList.contains('checked'))return;
+      item.classList.add('checked');
+      item.querySelector('.promise-check').innerHTML='&#x2705;';
+      launchConfetti(12);spawnSparkles();
+    });
+    wrap.appendChild(item);
+  });
+}
+
+// ── HEARTBEAT ──────────────────────────────────────────────────
+var hbCount=0, hbMax=30;
+function resetHeartbeat(){hbCount=0;document.getElementById('hbBar').style.width='0%';document.getElementById('hbLabel').textContent='Start tapping... &#x1F447;';}
+var hbMessages=['We miss you already...','Still going! &#x1F49B;','The heart is filling up!','This class meant SO much...','Keep going... almost there!','You really love this class &#x1F97A;','The feelings are overflowing!','We can\'t stop feeling things!','The tears are coming...','THIS CLASS WAS EVERYTHING. &#x1F62D;&#x1F31F;'];
+function tapHeart(){
+  if(hbCount>=hbMax) return;
+  hbCount++;
+  var pct=Math.min((hbCount/hbMax)*100,100);
+  document.getElementById('hbBar').style.width=pct+'%';
+  var heart=document.getElementById('hbHeart');
+  heart.style.transform='scale(1.3)';
+  setTimeout(function(){heart.style.transform='scale(1)';},120);
+  launchConfetti(5);
+  var stage=Math.floor((hbCount/hbMax)*hbMessages.length);
+  document.getElementById('hbLabel').innerHTML=hbMessages[Math.min(stage,hbMessages.length-1)];
+  if(hbCount>=hbMax){
+    launchFireworks();launchConfetti(80);spawnSparkles();
+    document.getElementById('hbLabel').innerHTML='&#x1F62D; FULLY OVERFLOWING WITH LOVE! &#x1F62D;';
+  }
+}
+
+// ── SNAPSHOT DIARY ─────────────────────────────────────────────
+var snapPages=[
+  {date:'First Day',icon:'&#x1F423;',text:'We all arrived nervous, unsure, pretending we weren\'t. <strong>The room smelled like new notebooks and fresh starts.</strong>'},
+  {date:'Week 3',icon:'&#x1F517;',text:'We started calling each other by nicknames. That\'s when <strong>strangers started becoming people.</strong>'},
+  {date:'Exam Season',icon:'&#x1F62C;',text:'3 AM group chat. Chaos. Someone sent the wrong notes. <strong>We all passed anyway.</strong>'},
+  {date:'A Random Tuesday',icon:'&#x1F35C;',text:'Yuan brought extra food. Nobody asked. <strong>Everyone got some.</strong> That was the whole day. Perfect.'},
+  {date:'The Hard Week',icon:'&#x1F4AA;',text:'Everything piled up. Someone said "we\'ll get through it." <strong>We did.</strong> We always did.'},
+  {date:'Last Month',icon:'&#x1F62D;',text:'Someone said "can you believe we\'re almost done?" and the room went quiet. <strong>We weren\'t ready.</strong>'},
+];
+function buildSnapshotBook(){
+  var book=document.getElementById('snapshotBook');
+  if(book.children.length)return;
+  snapPages.forEach(function(p,i){
+    var pg=document.createElement('div');pg.className='snapshot-page';
+    pg.setAttribute('data-date',p.date);
+    pg.innerHTML='<span class="snap-icon">'+p.icon+'</span>'+p.text;
+    pg.style.animation='popIn .5s cubic-bezier(.34,1.56,.64,1) backwards';
+    pg.style.animationDelay=(i*.07)+'s';
+    pg.addEventListener('click',function(){pg.classList.toggle('opened');launchConfetti(10);});
+    book.appendChild(pg);
+  });
+}
+
+// ── MEMORY MATCH ───────────────────────────────────────────────
+var matchPairs=[
+  {em:'&#x1F35C;',label:'Yuan'},
+  {em:'&#x1F62C;',label:'Dacoco'},
+  {em:'&#x1F393;',label:'Graduate'},
+  {em:'&#x1F4DA;',label:'Study'},
+  {em:'&#x1F602;',label:'Laugh'},
+  {em:'&#x2764;&#xFE0F;',label:'Love'},
+  {em:'&#x1F31F;',label:'Star'},
+  {em:'&#x1F338;',label:'Bloom'},
+];
+var matchFlipped=[],matchSolved=0,matchLocked=false;
+function buildMatchGame(reset){
+  var grid=document.getElementById('matchGrid');
+  if(grid.children.length&&!reset)return;
+  grid.innerHTML='';matchFlipped=[];matchSolved=0;matchLocked=false;
+  document.getElementById('matchStatus').innerHTML='Find all 8 pairs! &#x1F49B;';
+  var cards=[];
+  matchPairs.forEach(function(p){cards.push({...p,id:p.label+'A'},{...p,id:p.label+'B'});});
+  cards.sort(function(){return Math.random()-.5;});
+  cards.forEach(function(c){
+    var el=document.createElement('div');el.className='match-card';el.dataset.label=c.label;
+    el.innerHTML='&#x2753;';
+    el.addEventListener('click',function(){
+      if(matchLocked||el.classList.contains('matched')||matchFlipped.indexOf(el)>-1)return;
+      el.innerHTML=c.em;el.classList.add('flipped');matchFlipped.push(el);
+      if(matchFlipped.length===2){
+        matchLocked=true;
+        var a=matchFlipped[0],b=matchFlipped[1];
+        if(a.dataset.label===b.dataset.label){
+          a.classList.add('matched');b.classList.add('matched');
+          matchSolved++;matchFlipped=[];matchLocked=false;
+          launchConfetti(20);spawnSparkles();
+          if(matchSolved===matchPairs.length){
+            document.getElementById('matchStatus').innerHTML='&#x1F389; ALL MATCHED! You remember everything! &#x1F62D;';
+            launchFireworks();launchConfetti(80);
+          } else {
+            document.getElementById('matchStatus').innerHTML=matchSolved+' / '+matchPairs.length+' matched! &#x1F49B;';
+          }
+        } else {
+          setTimeout(function(){
+            a.innerHTML='&#x2753;';b.innerHTML='&#x2753;';
+            a.classList.remove('flipped');b.classList.remove('flipped');
+            matchFlipped=[];matchLocked=false;
+          },900);
+        }
+      }
+    });
+    grid.appendChild(el);
+  });
+}
+
+// ── FILL THE BLANK ─────────────────────────────────────────────
+var ftbQuestions=[
+  {sentence:'This class was like a _____ — messy, warm, and home.',blank:'family',opts:['family','library','office','assignment'],msg:'Because that\'s exactly what it was. &#x1F49B;'},
+  {sentence:'The person who kept everyone fed was _____.',blank:'Yuan',opts:['Yuan','Dacoco','Badong','Dave'],msg:'Yuan — the real MVP, always. &#x1F35C;'},
+  {sentence:'The sound of this class laughing is something we\'ll never _____.',blank:'forget',opts:['forget','record','explain','repeat'],msg:'Never forget. Not ever. &#x1F62D;'},
+  {sentence:'Teacher gave us lessons. But she also gave us _____.',blank:'courage',opts:['courage','homework','stress','tests'],msg:'Courage to become who we are. &#x1F338;'},
+  {sentence:'What we felt on the last day was _____ and grateful.',blank:'proud',opts:['proud','tired','confused','hungry'],msg:'Proud and grateful. That\'s the whole truth. &#x1F393;'},
+];
+var ftbIdx=0,ftbCorrect=0;
+function buildFTB(){
+  ftbIdx=0;ftbCorrect=0;
+  renderFTB();
+}
+function renderFTB(){
+  if(ftbIdx>=ftbQuestions.length){
+    document.getElementById('ftbSentence').innerHTML='&#x1F389; You got '+ftbCorrect+'/'+ftbQuestions.length+'! You know this class by heart. &#x1F62D;';
+    document.getElementById('ftbOptions').innerHTML='';
+    document.getElementById('ftbScore').innerHTML='Perfect. &#x2764;&#xFE0F;';
+    launchFireworks();launchConfetti(60);return;
+  }
+  var q=ftbQuestions[ftbIdx];
+  var disp=q.sentence.replace('_____','<span class="ftb-blank">_____</span>');
+  document.getElementById('ftbSentence').innerHTML=disp;
+  document.getElementById('ftbScore').innerHTML=(ftbIdx+1)+' / '+ftbQuestions.length;
+  var opts=document.getElementById('ftbOptions');opts.innerHTML='';
+  var shuffled=q.opts.slice().sort(function(){return Math.random()-.5;});
+  shuffled.forEach(function(o){
+    var btn=document.createElement('div');btn.className='ftb-opt';btn.textContent=o;
+    btn.addEventListener('click',function(){
+      var allBtns=opts.querySelectorAll('.ftb-opt');
+      allBtns.forEach(function(b){b.style.pointerEvents='none';});
+      if(o===q.blank){
+        btn.classList.add('right');
+        document.getElementById('ftbSentence').innerHTML=q.sentence.replace('_____','<span class="ftb-blank" style="color:var(--green)">'+o+'</span>');
+        document.getElementById('ftbScore').innerHTML='&#x2705; '+q.msg;
+        ftbCorrect++;launchConfetti(25);spawnSparkles();
+      } else {
+        btn.classList.add('wrong');
+        allBtns.forEach(function(b){if(b.textContent===q.blank)b.classList.add('right');});
+        document.getElementById('ftbScore').innerHTML='&#x1F48C; '+q.msg;
+      }
+      ftbIdx++;
+      setTimeout(renderFTB,1800);
+    });
+    opts.appendChild(btn);
+  });
+}
+
+// ── TRUTH OR DARE ──────────────────────────────────────────────
+var todTruths=[
+  'What is one memory from this class you never want to forget?',
+  'Who in this class do you hope stays in your life forever?',
+  'What did this class teach you that no textbook could?',
+  'What is something you wish you said to a classmate this year?',
+  'What moment from this class made you feel most proud?',
+  'If you could relive one day from this class, which would it be?',
+  'Who surprised you the most this year — in a good way?',
+  'What is one thing this teacher did that you\'ll never forget?',
+];
+var todDares=[
+  'Send a voice message RIGHT NOW to one classmate saying you\'ll miss them.',
+  'Write "I\'ll miss this class" on a piece of paper, take a photo, keep it forever.',
+  'Tell the person next to you one thing you genuinely admire about them.',
+  'Text your favorite teacher RIGHT NOW and say thank you.',
+  'Say out loud: "I am proud of how far I have come this year." Say it like you mean it.',
+  'Promise yourself out loud that you\'ll reach out to someone from this class in 5 years.',
+  'Give someone in this class a hug before today ends. Tell them why.',
+  'Write your own name and draw a star next to it. You deserve it.',
+];
+var todTi=0,todDi=0;
+function drawTOD(type){
+  var card=document.getElementById('todCard');
+  card.style.animation='none';void card.offsetWidth;card.style.animation='popIn .4s ease';
+  if(type==='truth'){card.innerHTML='&#x1F4AC; <strong>TRUTH:</strong><br><br>'+todTruths[todTi%todTruths.length];todTi++;launchConfetti(15);}
+  else{card.innerHTML='&#x1F525; <strong>DARE:</strong><br><br>'+todDares[todDi%todDares.length];todDi++;launchConfetti(20);spawnSparkles();}
+}
+
+// ── EMOJI QUIZ ─────────────────────────────────────────────────
+var quizQs=[
+  {em:'&#x1F35C;',q:'Who kept the class fed all year?',opts:['Yuan','Dacoco','Dave','Badong'],ans:'Yuan',msg:'Yuan — legend. &#x1F35C;'},
+  {em:'&#x1F62C;',q:'Who was famously "buraot" about everything?',opts:['Raven','Dacoco','Alfred','Jimwel'],ans:'Dacoco',msg:'Dacoco never changed and we loved it. &#x1F605;'},
+  {em:'&#x1F4F1;',q:'Who was always on their phone during class?',opts:['Zach','Kendra','Dave','Jose'],ans:'Dave',msg:'Dave — multitasking legend. &#x1F92F;'},
+  {em:'&#x1F634;',q:'Whose nap game was undefeated?',opts:['Badong','Francisco','Torejas','Patrick'],ans:'Badong',msg:'Badong\'s nap schedule was a masterpiece. &#x1F4A4;'},
+  {em:'&#x1F4DA;',q:'Who asked "teacher what page" every single class?',opts:['Mogan','Jimwel','Rica','Fami'],ans:'Jimwel',msg:'Jimwel — consistent, reliable, iconic. &#x1F602;'},
+  {em:'&#x1F3C6;',q:'Who is most likely to be famous one day?',opts:['Princess','Raven','Katelyn','Apple'],ans:'Raven',msg:'Raven — the speech is already written. &#x1F31F;'},
+];
+var quizIdx=0,quizScore=0;
+function buildQuiz(){quizIdx=0;quizScore=0;renderQuiz();}
+function renderQuiz(){
+  if(quizIdx>=quizQs.length){
+    document.getElementById('quizEmoji').innerHTML='&#x1F389;';
+    document.getElementById('quizQ').innerHTML='You got <strong>'+quizScore+'/'+quizQs.length+'</strong>! You know this class inside out. &#x1F62D;';
+    document.getElementById('quizOpts').innerHTML='';
+    document.getElementById('quizScore').innerHTML='You were paying attention all along. &#x2764;&#xFE0F;';
+    launchFireworks();launchConfetti(60);return;
+  }
+  var q=quizQs[quizIdx];
+  document.getElementById('quizEmoji').innerHTML=q.em;
+  document.getElementById('quizQ').innerHTML=q.q;
+  document.getElementById('quizScore').innerHTML=(quizIdx+1)+' / '+quizQs.length;
+  var opts=document.getElementById('quizOpts');opts.innerHTML='';
+  var shuffled=q.opts.slice().sort(function(){return Math.random()-.5;});
+  shuffled.forEach(function(o){
+    var btn=document.createElement('div');btn.className='quiz-opt';btn.textContent=o;
+    btn.addEventListener('click',function(){
+      opts.querySelectorAll('.quiz-opt').forEach(function(b){b.style.pointerEvents='none';});
+      if(o===q.ans){btn.classList.add('correct');quizScore++;launchConfetti(20);spawnSparkles();}
+      else{btn.classList.add('wrong');opts.querySelectorAll('.quiz-opt').forEach(function(b){if(b.textContent===q.ans)b.classList.add('correct');});}
+      document.getElementById('quizScore').innerHTML=q.msg;
+      quizIdx++;setTimeout(renderQuiz,1700);
+    });
+    opts.appendChild(btn);
+  });
+}
+
+// ── WORD SCRAMBLE ──────────────────────────────────────────────
+var scrambleWords=[
+  {word:'FAMILY',hint:'What this class actually was'},
+  {word:'FOREVER',hint:'How long we\'ll remember'},
+  {word:'GRATEFUL',hint:'What we feel right now'},
+  {word:'COURAGE',hint:'What teacher gave us'},
+  {word:'MEMORY',hint:'What we\'re keeping forever'},
+  {word:'TOGETHER',hint:'How we survived it all'},
+];
+var scrambleIdx=0;
+function scrambleStr(s){return s.split('').sort(function(){return Math.random()-.5;}).join('');}
+function buildScramble(){scrambleIdx=0;renderScramble();}
+function renderScramble(){
+  if(scrambleIdx>=scrambleWords.length){scrambleIdx=0;}
+  var w=scrambleWords[scrambleIdx];
+  var sc=w.word;
+  while(sc===w.word)sc=scrambleStr(w.word);
+  document.getElementById('scrambleDisplay').textContent=sc;
+  document.getElementById('scrambleInput').value='';
+  document.getElementById('scrambleMsg').textContent='Hint: '+w.hint;
+}
+function checkScramble(){
+  var ans=document.getElementById('scrambleInput').value.trim().toUpperCase();
+  var w=scrambleWords[scrambleIdx];
+  if(ans===w.word){
+    document.getElementById('scrambleMsg').innerHTML='&#x2705; YES! "'+w.word+'" &#x2014; '+w.hint+'. &#x1F62D;';
+    launchConfetti(30);spawnSparkles();
+    setTimeout(function(){scrambleIdx++;renderScramble();},1800);
+  } else {
+    document.getElementById('scrambleMsg').innerHTML='&#x274C; Try again! (Hint: '+w.hint+')';
+  }
+}
+function nextScramble(){scrambleIdx=(scrambleIdx+1)%scrambleWords.length;renderScramble();}
+
+// ── CATCH GAME ────────────────────────────────────────────────
+var catchActive=false,catchScoreN=0,catchInterval=null,catchTimer=null;
+var catchEmojis=['&#x2764;&#xFE0F;','&#x1F49B;','&#x1F49C;','&#x1F499;','&#x1F49A;','&#x2728;','&#x1F338;','&#x1F48C;'];
+var catchMessages=['You caught love! &#x1F97A;','Still going! &#x2764;&#xFE0F;','This class loves you so much!','Keep catching! &#x1F49B;','Feel the love! &#x2728;'];
+function setupCatchGame(){catchActive=false;catchScoreN=0;}
+function startCatchGame(){
+  if(catchActive)return;
+  catchActive=true;catchScoreN=0;
+  document.getElementById('catchScore').innerHTML='Score: 0 &#x2764;&#xFE0F;';
+  document.getElementById('catchMsg').innerHTML='';
+  var area=document.getElementById('catchArea');area.innerHTML='';
+  document.getElementById('catchBtn').textContent='&#x23F3; Catching...';
+  var count=0;
+  catchInterval=setInterval(function(){
+    count++;
+    var em=document.createElement('div');em.className='falling-emoji';
+    em.innerHTML=catchEmojis[Math.floor(Math.random()*catchEmojis.length)];
+    em.style.left=(Math.random()*80+5)+'%';
+    var dur=(1.5+Math.random()*2.5);
+    em.style.setProperty('--ef',dur+'s');
+    em.addEventListener('click',function(){
+      em.remove();catchScoreN++;
+      document.getElementById('catchScore').innerHTML='Score: '+catchScoreN+' &#x2764;&#xFE0F;';
+      launchConfetti(6);
+    });
+    area.appendChild(em);
+    setTimeout(function(){if(em.parentNode)em.remove();},dur*1000+200);
+    if(count>=18){clearInterval(catchInterval);catchActive=false;
+      document.getElementById('catchBtn').textContent='&#x1F49B; Play Again!';
+      var msg=catchScoreN>=12?'&#x1F62D; You caught ALL the love! This class adores you!':catchScoreN>=7?'&#x1F49B; Amazing! '+catchScoreN+' hearts caught!':'&#x1F338; You caught '+catchScoreN+' hearts! The class still loves you!';
+      document.getElementById('catchMsg').innerHTML=msg;
+      if(catchScoreN>=12){launchFireworks();launchConfetti(80);}
+    }
+  },600);
+}
+
+// ── ACROSTIC ──────────────────────────────────────────────────
+var acrosticData=[
+  {letter:'C',text:'Chaos that somehow always turned into something beautiful'},
+  {letter:'L',text:'Laughter loud enough to echo through every hallway'},
+  {letter:'A',text:'A family that nobody planned but everyone needed'},
+  {letter:'S',text:'Stories we will still be telling when we are old'},
+  {letter:'S',text:'Somewhere in the future, we will remember and smile'},
+];
+function buildAcrostic(){
+  var wrap=document.getElementById('acrosticWrap');
+  if(wrap.children.length)return;
+  acrosticData.forEach(function(a,i){
+    var line=document.createElement('div');line.className='acrostic-line';
+    line.style.animationDelay=(i*.12)+'s';
+    line.innerHTML='<span class="acrostic-letter">'+a.letter+'</span><span>'+a.text+'</span>';
+    wrap.appendChild(line);
+  });
+}
+
+// ── MISSING METER ─────────────────────────────────────────────
+var missingCount=0,missingMax=20;
+var missingFaces=['&#x1F610;','&#x1F614;','&#x1F62C;','&#x1F622;','&#x1F62D;','&#x1F97A;'];
+var missingLabels=['Just a little...','Starting to feel it...','Yeah this hurts...','So much it\'s overwhelming...','There are no words... &#x1F62D;','COMPLETELY DEVASTATED BY HOW MUCH WE MISS THIS &#x1F62D;&#x1F62D;'];
+function resetMissing(){missingCount=0;document.getElementById('missingBar').style.width='0%';document.getElementById('missingFace').innerHTML='&#x1F610;';document.getElementById('missingLabel').innerHTML='Press to measure the missing...';}
+function addMissing(){
+  if(missingCount>=missingMax)return;
+  missingCount++;
+  var pct=Math.min((missingCount/missingMax)*100,100);
+  document.getElementById('missingBar').style.width=pct+'%';
+  var stage=Math.floor((missingCount/missingMax)*(missingFaces.length-1));
+  document.getElementById('missingFace').innerHTML=missingFaces[stage];
+  document.getElementById('missingLabel').innerHTML=missingLabels[stage];
+  launchConfetti(6);
+  if(missingCount>=missingMax){launchFireworks();launchConfetti(60);spawnSparkles();}
+}
+
+// ── FLOWERS ───────────────────────────────────────────────────
+var flowerMsgs=[
+  'You bloomed in this classroom. &#x1F33A;',
+  'Every petal is a memory worth keeping. &#x1F338;',
+  'Growth is messy and beautiful. Just like this class. &#x1F33B;',
+  'Some flowers only grow once. Cherish them. &#x1F490;',
+  'Teacher watered us with patience. &#x1F331;',
+  'We will bloom again, somewhere new. &#x1F33C;',
+  'This garden &#x2014; this class &#x2014; was extraordinary. &#x1F341;',
+  'Thank you for growing with us. &#x1F332;',
+];
+function buildFlowers(){
+  var wrap=document.getElementById('flowerWrap');
+  if(wrap.children.length)return;
+  var emojis=['&#x1F338;','&#x1F33A;','&#x1F33B;','&#x1F33C;','&#x1F490;','&#x1F331;','&#x1F341;','&#x1F332;'];
+  emojis.forEach(function(e,i){
+    var btn=document.createElement('div');btn.className='flower-btn';btn.innerHTML=e;
+    btn.setAttribute('data-msg',flowerMsgs[i]);
+    btn.addEventListener('click',function(){
+      var msg=document.getElementById('flowerMsg');
+      msg.style.opacity='0';
+      setTimeout(function(){msg.innerHTML=btn.getAttribute('data-msg');msg.style.opacity='1';},200);
+      launchConfetti(15);spawnSparkles();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+// ── SENTENCE BUILDER ─────────────────────────────────────────
+var sbSentence=['We','were','not','just','classmates.','We','were','each','other\'s','story.'];
+var sbBuilt=[];
+function buildSentenceBuilder(){
+  var words=document.getElementById('sbWords');
+  if(words.children.length)return;
+  sbBuilt=[];
+  sbSentence.forEach(function(w,i){
+    var btn=document.createElement('div');btn.className='sb-word';btn.textContent=w;btn.dataset.idx=i;
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('used'))return;
+      sbBuilt.push(w);btn.classList.add('used');
+      document.getElementById('sbTarget').textContent=sbBuilt.join(' ');
+      if(sbBuilt.length===sbSentence.length){
+        document.getElementById('sbResult').innerHTML='&#x1F62D; "'+sbBuilt.join(' ')+'" &#x2014; That\'s us. Forever.';
+        launchFireworks();launchConfetti(60);spawnSparkles();
+      }
+    });
+    words.appendChild(btn);
+  });
+}
+function resetSentence(){
+  sbBuilt=[];
+  document.getElementById('sbTarget').textContent='Tap words below to build the sentence...';
+  document.getElementById('sbResult').innerHTML='';
+  document.querySelectorAll('#sbWords .sb-word').forEach(function(b){b.classList.remove('used');});
+}
+
+// ── PLEDGE ────────────────────────────────────────────────────
+function resetPledge(){document.getElementById('pledgeArea').classList.remove('pledged');document.getElementById('pledgeMsg').innerHTML='Waiting for your pledge... &#x1F447;';}
+function makePledge(){
+  var area=document.getElementById('pledgeArea');
+  if(area.classList.contains('pledged'))return;
+  area.classList.add('pledged');area.innerHTML='&#x1F91F;';
+  document.getElementById('pledgeMsg').innerHTML='&#x1F4AB; Pledge sealed. You will never forget this class. And this class will never forget you. &#x2764;&#xFE0F;';
+  launchFireworks();launchConfetti(80);spawnSparkles();
+}
+
+// ── CANDLES ───────────────────────────────────────────────────
+var candleWishes=[
+  'May you always find your way home.',
+  'May you always have someone to call at 3AM.',
+  'May your hardest days make you stronger.',
+  'May every classroom you enter be half as good as ours.',
+  'May you always remember the sound of this class laughing.',
+  'May we meet again, older, wiser, and still laughing.',
+  'May you be kind to yourself, always.',
+  'May all your dreams outgrow everything you imagined.',
+];
+var candlesBlown=0;
+function buildCandles(){
+  var row=document.getElementById('candleRow');
+  if(row.children.length)return;
+  candlesBlown=0;
+  candleWishes.forEach(function(w,i){
+    var btn=document.createElement('div');btn.className='candle-btn';
+    btn.innerHTML='<span class="candle-flame">&#x1F525;</span><span class="candle-body">&#x1F56F;&#xFE0F;</span>';
+    btn.setAttribute('data-wish',w);
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('blown'))return;
+      btn.classList.add('blown');candlesBlown++;
+      var msg=document.getElementById('candleMsg');
+      msg.style.animation='none';void msg.offsetWidth;msg.style.animation='popIn .4s ease';
+      msg.innerHTML='&#x2728; '+w;
+      launchConfetti(15);
+      if(candlesBlown===candleWishes.length){
+        setTimeout(function(){msg.innerHTML='&#x1F62D; All wishes sent. The universe heard every single one. &#x1F320;';launchFireworks();launchConfetti(80);},400);
+      }
+    });
+    row.appendChild(btn);
+  });
+}
+
+// ── STICKER BOOK ─────────────────────────────────────────────
+var stickerEmojis=['&#x2B50;','&#x1F338;','&#x1F49B;','&#x1F31F;','&#x2728;','&#x1F393;','&#x1F48C;','&#x1F382;','&#x1F389;','&#x1F3A8;','&#x1F499;','&#x1F33A;'];
+var stickerCount=0;
+function buildStickerBook(){
+  var palette=document.getElementById('stickerPalette');
+  if(palette.children.length)return;
+  stickerEmojis.forEach(function(e){
+    var opt=document.createElement('div');opt.className='sticker-opt';opt.innerHTML=e;
+    opt.addEventListener('click',function(){
+      var book=document.getElementById('stickerBook');
+      var stk=document.createElement('div');stk.className='sticker';
+      stk.innerHTML=e;
+      stk.style.left=(5+Math.random()*80)+'%';
+      stk.style.top=(10+Math.random()*70)+'%';
+      stk.style.transform='rotate('+(Math.random()*30-15)+'deg)';
+      stk.style.animationDelay='0s';
+      stk.addEventListener('click',function(){stk.style.transform='rotate('+(Math.random()*60-30)+'deg) scale(1.3)';});
+      book.appendChild(stk);stickerCount++;
+      document.getElementById('stickerMsg').innerHTML='&#x1F3A8; '+stickerCount+' sticker'+( stickerCount===1?'':'s')+' added!';
+      if(stickerCount>=8){document.getElementById('stickerMsg').innerHTML='&#x1F31F; Beautiful! This scrapbook is full of love!';}
+      launchConfetti(8);
+    });
+    palette.appendChild(opt);
+  });
+}
+
+// ── FOREVER LIST ─────────────────────────────────────────────
+function buildForeverList(){
+  document.querySelectorAll('#foreverWrap .promise-item').forEach(function(item,i){
+    item.style.animation='popIn .5s cubic-bezier(.34,1.56,.64,1) backwards';
+    item.style.animationDelay=(i*.1)+'s';
+    item.addEventListener('click',function(){
+      item.classList.add('checked');
+      item.querySelector('.promise-check').innerHTML='&#x2728;';
+      launchConfetti(10);
+    });
+  });
+}
+
+// ── WAX SEAL ─────────────────────────────────────────────────
+function resetWaxSeal(){document.getElementById('waxSeal').classList.remove('broken');document.getElementById('sealContent').style.display='none';}
+function breakSeal(){
+  var seal=document.getElementById('waxSeal');
+  if(seal.classList.contains('broken'))return;
+  seal.classList.add('broken');seal.innerHTML='&#x1F48C;';
+  setTimeout(function(){
+    seal.style.display='none';
+    document.getElementById('sealContent').style.display='block';
+    launchFireworks();launchConfetti(100);spawnSparkles();
+    for(var i=0;i<14;i++){
+      (function(ii){setTimeout(function(){
+        var re=document.createElement('div');re.className='rain-emoji';
+        re.innerHTML=['&#x1F49B;','&#x1F338;','&#x2728;','&#x2764;&#xFE0F;','&#x1F31F;'][Math.floor(Math.random()*5)];
+        re.style.left=Math.random()*95+'vw';
+        re.style.setProperty('--rd',(2+Math.random()*3)+'s');
+        document.body.appendChild(re);setTimeout(function(x){x.remove();},5000,re);
+      },ii*120);})(i);
+    }
+  },400);
+}
+
+// ── FINAL ROLL CALL ───────────────────────────────────────────
+var rollNames=['Jaspher','Katelyn','Alfred','Raven','Dionisio','Patrick','Jimwel','Dacoco','Fami','David','Torejas','Tadique','Jose','Rica','Mogan','Zach','Francisco','Janice','Apple','Chua','Kendra','Princess','Dave','Salvador','Badong','Yuan','Sotto','Rodrigueza'];
+var rollChecked=0;
+function buildFinalRollCall(){
+  var wrap=document.getElementById('finalRollCall');
+  if(wrap.children.length)return;
+  rollChecked=0;
+  rollNames.forEach(function(n,i){
+    var el=document.createElement('div');el.className='name-pill';el.textContent='&#x1F64B; '+n;
+    el.style.animationDelay=(i*.05)+'s';
+    el.addEventListener('click',function(){
+      if(el.classList.contains('checked-roll'))return;
+      el.classList.add('checked-roll');
+      el.style.background='rgba(86,239,172,.2)';el.style.borderColor='var(--green)';el.style.color='var(--green)';
+      el.textContent='&#x2705; '+n+' — Present!';
+      rollChecked++;launchConfetti(10);
+      var msg=document.getElementById('rollCallMsg');
+      if(rollChecked===rollNames.length){
+        msg.innerHTML='&#x1F389; ALL PRESENT. All accounted for. All remembered. &#x1F62D;';
+        launchFireworks();launchConfetti(100);spawnSparkles();
+      } else {
+        msg.innerHTML=rollChecked+' / '+rollNames.length+' &#x2014; marking attendance one last time... &#x1F49B;';
+      }
+    });
+    wrap.appendChild(el);
+  });
+}
+
+// ── INIT ───────────────────────────────────────────────────────
+updateUI();
+spawnFloaters(5);
+</script>
+</body>
+</html>
